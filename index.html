@@ -505,7 +505,7 @@
 
     <div class="container">
         <h1>🏗️ Calculador de Andaimes</h1>
-        <div class="version" style="background:#27ae60; color:white; padding:4px 8px; border-radius:4px; display:inline-block; font-weight:bold;">v4.96 - Vao pequeno em face WW: a plataforma gira (1 x S 900 atravessada)</div>
+        <div class="version" style="background:#27ae60; color:white; padding:4px 8px; border-radius:4px; display:inline-block; font-weight:bold;">v5.00 - Extensao com altura: comeca na medida digitada e vai ate o guarda-corpo</div>
 
         <div class="step" id="stepIndicator">Passo 1: Upload da Planta</div>
 
@@ -585,9 +585,12 @@
                                 style="width:100%; padding:8px; border:2px solid #9b59b6; border-radius:6px; font-size:14px; font-weight:700; text-align:center; margin:0;">
                             <div style="display:flex; align-items:center; gap:3px; margin-top:4px; justify-content:center;">
                                 <span style="font-size:12px; font-weight:700; color:#e67e22;">+</span>
-                                <input type="number" id="mr-ext-oeste" placeholder="ext" min="0"
-                                    style="width:60px; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0;">
+                                <input type="number" id="mr-ext-oeste" placeholder="ext" min="0" title="Quanto a extensão avança (200/300/400/600)"
+                                    style="width:52px; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0;">
                                 <span style="font-size:10px; color:#999;">mm</span>
+                                <span style="font-size:11px; color:#e67e22; font-weight:700;" title="Altura do GL onde a extensão começa">↑</span>
+                                <input type="number" id="mr-exth-oeste" placeholder="alt" min="0" title="Altura do GL onde a extensão começa (ex: 2700)"
+                                    style="width:52px; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0;">
                             </div>
                         </div>
                         <div style="border:2px solid #bdc3c7; border-radius:4px; padding:8px 6px; text-align:center; background:#f8f9fa;">
@@ -599,9 +602,12 @@
                                 style="width:100%; padding:8px; border:2px solid #f39c12; border-radius:6px; font-size:14px; font-weight:700; text-align:center; margin:0;">
                             <div style="display:flex; align-items:center; gap:3px; margin-top:4px; justify-content:center;">
                                 <span style="font-size:12px; font-weight:700; color:#e67e22;">+</span>
-                                <input type="number" id="mr-ext-leste" placeholder="ext" min="0"
-                                    style="width:60px; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0;">
+                                <input type="number" id="mr-ext-leste" placeholder="ext" min="0" title="Quanto a extensão avança (200/300/400/600)"
+                                    style="width:52px; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0;">
                                 <span style="font-size:10px; color:#999;">mm</span>
+                                <span style="font-size:11px; color:#e67e22; font-weight:700;" title="Altura do GL onde a extensão começa">↑</span>
+                                <input type="number" id="mr-exth-leste" placeholder="alt" min="0" title="Altura do GL onde a extensão começa (ex: 2700)"
+                                    style="width:52px; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0;">
                             </div>
                         </div>
                     </div>
@@ -631,9 +637,12 @@
                                 style="width:100%; padding:8px; border:2px solid #3498db; border-radius:6px; font-size:14px; font-weight:700; text-align:center; margin:0;">
                             <div style="display:flex; align-items:center; gap:3px; margin-top:4px; justify-content:center;">
                                 <span style="font-size:12px; font-weight:700; color:#e67e22;">+</span>
-                                <input type="number" id="mr-ext-norte" placeholder="ext" min="0"
-                                    style="width:60px; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0;">
+                                <input type="number" id="mr-ext-norte" placeholder="ext" min="0" title="Quanto a extensão avança (200/300/400/600)"
+                                    style="width:52px; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0;">
                                 <span style="font-size:10px; color:#999;">mm</span>
+                                <span style="font-size:11px; color:#e67e22; font-weight:700;" title="Altura do GL onde a extensão começa">↑</span>
+                                <input type="number" id="mr-exth-norte" placeholder="alt" min="0" title="Altura do GL onde a extensão começa (ex: 2700)"
+                                    style="width:52px; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0;">
                             </div>
                         </div>
                         <div style="border:2px solid #bdc3c7; border-radius:4px; padding:8px 6px; text-align:center; background:#f8f9fa;">
@@ -645,9 +654,12 @@
                                 style="width:100%; padding:8px; border:2px solid #e74c3c; border-radius:6px; font-size:14px; font-weight:700; text-align:center; margin:0;">
                             <div style="display:flex; align-items:center; gap:3px; margin-top:4px; justify-content:center;">
                                 <span style="font-size:12px; font-weight:700; color:#e67e22;">+</span>
-                                <input type="number" id="mr-ext-sul" placeholder="ext" min="0"
-                                    style="width:60px; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0;">
+                                <input type="number" id="mr-ext-sul" placeholder="ext" min="0" title="Quanto a extensão avança (200/300/400/600)"
+                                    style="width:52px; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0;">
                                 <span style="font-size:10px; color:#999;">mm</span>
+                                <span style="font-size:11px; color:#e67e22; font-weight:700;" title="Altura do GL onde a extensão começa">↑</span>
+                                <input type="number" id="mr-exth-sul" placeholder="alt" min="0" title="Altura do GL onde a extensão começa (ex: 2700)"
+                                    style="width:52px; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0;">
                             </div>
                         </div>
                     </div>
@@ -1876,6 +1888,11 @@
             var extLeste = parseInt(document.getElementById('mr-ext-leste').value) || 0;
             var extNorte = parseInt(document.getElementById('mr-ext-norte').value) || 0;
             var extSul   = parseInt(document.getElementById('mr-ext-sul').value)   || 0;
+            // v5.00: altura do GL onde cada extensão começa (0 = desde a 1ª fileira)
+            var ehOeste = parseInt(document.getElementById('mr-exth-oeste').value) || 0;
+            var ehLeste = parseInt(document.getElementById('mr-exth-leste').value) || 0;
+            var ehNorte = parseInt(document.getElementById('mr-exth-norte').value) || 0;
+            var ehSul   = parseInt(document.getElementById('mr-exth-sul').value)   || 0;
 
             // Bug #16 (v4.12): plataforma de cada face = T da PRÓPRIA face
             //   No exemplo do usuário: cálculo do LESTE/OESTE produz t1=900 (SUL) e t2=910 (NORTE).
@@ -1899,10 +1916,10 @@
             const _sNorte = mrSpansDaFace('norte');
             const _sLeste = mrSpansDaFace('leste');
             const _sOeste = mrSpansDaFace('oeste');
-            resultadosCalc['sul']   = { spans: _sSul.length   ? _sSul   : spansNS.slice(),           t1: tOeste, t2: tLeste, plat: platSul,   tDaFace: tSul,   avisos: [], ext1: extOeste, ext2: extLeste };
-            resultadosCalc['norte'] = { spans: _sNorte.length ? _sNorte : spansNS.slice().reverse(), t1: tLeste, t2: tOeste, plat: platNorte, tDaFace: tNorte, avisos: [], ext1: extLeste, ext2: extOeste };
-            resultadosCalc['leste'] = { spans: _sLeste.length ? _sLeste : spansLO.slice().reverse(), t1: tSul,   t2: tNorte, plat: platLeste, tDaFace: tLeste, avisos: [], ext1: extSul,   ext2: extNorte };
-            resultadosCalc['oeste'] = { spans: _sOeste.length ? _sOeste : spansLO.slice(),           t1: tNorte, t2: tSul,   plat: platOeste, tDaFace: tOeste, avisos: [], ext1: extNorte, ext2: extSul   };
+            resultadosCalc['sul']   = { spans: _sSul.length   ? _sSul   : spansNS.slice(),           t1: tOeste, t2: tLeste, plat: platSul,   tDaFace: tSul,   avisos: [], ext1: extOeste, ext2: extLeste, ext1h: ehOeste, ext2h: ehLeste };
+            resultadosCalc['norte'] = { spans: _sNorte.length ? _sNorte : spansNS.slice().reverse(), t1: tLeste, t2: tOeste, plat: platNorte, tDaFace: tNorte, avisos: [], ext1: extLeste, ext2: extOeste, ext1h: ehLeste, ext2h: ehOeste };
+            resultadosCalc['leste'] = { spans: _sLeste.length ? _sLeste : spansLO.slice().reverse(), t1: tSul,   t2: tNorte, plat: platLeste, tDaFace: tLeste, avisos: [], ext1: extSul, ext2: extNorte, ext1h: ehSul, ext2h: ehNorte };
+            resultadosCalc['oeste'] = { spans: _sOeste.length ? _sOeste : spansLO.slice(),           t1: tNorte, t2: tSul,   plat: platOeste, tDaFace: tOeste, avisos: [], ext1: extNorte, ext2: extSul, ext1h: ehNorte, ext2h: ehSul };
 
             beiraisCalc = { norte: 0, sul: 0, leste: 0, oeste: 0 };
             // comp/larg = soma dos spans — referência para calibração 1:100
@@ -2610,7 +2627,7 @@
             const t2ExtFinal = t2UsaExt ? EXT2 : ie2.ext;
             const ordSpans = ordenarEsquinasSpan(spans, P1.plat, P2.plat);
             // Bug #13: garantir TODAS as peças <1800 nas pontas
-            const finalSpans = garantirPequenasNasPontas(ordSpans);
+            const finalSpans = afastar400DaEsquina(garantirPequenasNasPontas(ordSpans), P1.plat, P2.plat);
             return{spans:finalSpans,t1:best.T1,t2:best.T2,plat1:P1.plat,plat2:P2.plat,plat:Pmin.plat,
                    tot:baseFixa+best.T1+best.T2,avisos:av,t1Ext:t1ExtFinal,t2Ext:t2ExtFinal,
                    t1Col:ie1.col,t2Col:ie2.col};
@@ -3212,6 +3229,30 @@
             return esqOuter.concat(esqInner).concat(meio).concat(dirInner).concat(dirOuter);
         }
 
+        // ── v4.99: tirar o 400 da esquina quando ele não é aproveitado ─────
+        // Em TODA esquina as duas colunas têm ~5cm de diferença de altura
+        // (encaixe alto e encaixe baixo). Um vão de 400 ali só compensa se a
+        // face perpendicular se apoiar nele — e isso só acontece quando o
+        // tesuri dela mede exatamente 400, ou seja, quando ela é S ou menor.
+        //
+        // Se a face perpendicular for da família W (tesuri 600), o 400 na
+        // esquina não serve para nada e ainda fica desnivelado: ele troca de
+        // lugar com o vão seguinte e fica UMA POSIÇÃO PARA DENTRO.
+        // Bônus: se o vizinho de troca for um 600, ele vai para a esquina —
+        // e aí sim é aproveitado, porque bate com o tesuri de 600 da face W.
+        function afastar400DaEsquina(spans, platT1, platT2) {
+            var s = (spans || []).slice();
+            if (s.length < 3) return s;
+            if (s[0] === 400 && tesuriDaFace(platT1) !== 400) {
+                var a = s[0]; s[0] = s[1]; s[1] = a;
+            }
+            var n = s.length - 1;
+            if (s[n] === 400 && tesuriDaFace(platT2) !== 400) {
+                var b = s[n]; s[n] = s[n - 1]; s[n - 1] = b;
+            }
+            return s;
+        }
+
         // ── ordenarEsquinasSpan: distribui peças pequenas nas esquinas ─────
         // Regra: peça maior (600) na esquina com plataforma melhor (W),
         //        peça menor (400) na esquina com plataforma menor (S/M)
@@ -3320,7 +3361,7 @@
             // pe\u00e7as menores que 1800 (incluindo 900 e 1200) entre as pontas.
             // O passo anterior j\u00e1 colocou 600/400/etc nas pontas considerando plat,
             // mas 900/1200 ficavam no meio (porque s\u00e3o > 600).
-            return garantirPequenasNasPontas(result);
+            return afastar400DaEsquina(garantirPequenasNasPontas(result), platT1, platT2);
         }
 
         // ── calcSpanInterno: paredes internas (sem kiso) ─────────────────
@@ -3403,10 +3444,10 @@
                 return { spans:[], t1:T_outer_fixo, t2:0, plat:'?', tot:total, avisos:av };
             }
             var P = getPlatform(best.T_inner);
-            var finalSpans = ordenarEsquinasSpan(best.spans,
-                getPlatform(T_outer_fixo).plat, P.plat);
+            var _pl1 = getPlatform(T_outer_fixo).plat, _pl2 = P.plat;
+            var finalSpans = ordenarEsquinasSpan(best.spans, _pl1, _pl2);
             // Bug #13: garantir TODAS as peças <1800 nas pontas
-            finalSpans = garantirPequenasNasPontas(finalSpans);
+            finalSpans = afastar400DaEsquina(garantirPequenasNasPontas(finalSpans), _pl1, _pl2);
             return { spans:finalSpans, t1:T_outer_fixo, t2:best.T_inner,
                      plat:P.plat, plat1:getPlatform(T_outer_fixo).plat, plat2:P.plat,
                      tot:total, avisos:av };
@@ -4812,8 +4853,13 @@
                 const xPrimBase = oxBase - res.t1 * escZ;
                 const xUltBase  = xPrimBase + res.spans.reduce((a, b) => a + b, 0) * escZ;
                 const PAD = 20;
-                paddingLeft  = Math.max(0, Math.ceil(-xPrimBase) + PAD);
-                paddingRight = Math.max(0, Math.ceil(xUltBase - imgLogW) + PAD);
+                // v5.00: a extensão fica FORA da primeira/última coluna, então
+                // a margem tem de contar com ela — senão a linha vermelha e a
+                // etiqueta saem cortadas na borda.
+                const _e1 = (res.ext1 || 0) * escZ;
+                const _e2 = (res.ext2 || 0) * escZ;
+                paddingLeft  = Math.max(0, Math.ceil(-(xPrimBase - _e1)) + PAD);
+                paddingRight = Math.max(0, Math.ceil((xUltBase + _e2) - imgLogW) + PAD);
             }
             const logW = imgLogW + paddingLeft + paddingRight;
             const logH = imgLogH;
@@ -6296,28 +6342,29 @@
                     ? _yCalhaMidExt + 1800 * escZ   // da calha descendo
                     : oy - 1800 * escZ;              // do GL subindo
                 ctx.setLineDash([]);
-                if (ext1mm > 0) {
-                    const xExt1 = xPrim - ext1mm * escZ;
-                    // Linha vertical sólida vermelha — igual às colunas normais
+                // v5.00: a extensão pode começar numa ALTURA digitada, não
+                // necessariamente na 1ª fileira. Ex.: face sul com 6300 do GL
+                // até a calha e extensão a partir de 2700 → a linha vermelha
+                // vai de 2700 até o guarda-corpo (7200 = calha + 900).
+                // Sem altura digitada, continua como era: da 1ª fileira pra cima.
+                function _desenharExt(xExt, mm, alturaMm, xDaColuna) {
+                    const yIni = (alturaMm > 0) ? (oy - alturaMm * escZ) : yPrimeiraH;
+                    const yFim = yGCdaColuna(xDaColuna);     // termina no guarda-corpo
                     ctx.strokeStyle = '#e74c3c'; ctx.lineWidth = 1.5;
-                    ctx.beginPath(); ctx.moveTo(xExt1, yPrimeiraH); ctx.lineTo(xExt1, yTopo); ctx.stroke();
-                    // Label laranja +NNNmm no topo
+                    ctx.beginPath(); ctx.moveTo(xExt, yIni); ctx.lineTo(xExt, yFim); ctx.stroke();
+                    // traço horizontal marcando onde ela começa
+                    if (alturaMm > 0) {
+                        ctx.beginPath();
+                        ctx.moveTo(xDaColuna, yIni); ctx.lineTo(xExt, yIni); ctx.stroke();
+                    }
                     ctx.save();
                     ctx.font = 'bold 9px Arial'; ctx.fillStyle = '#e67e22';
                     ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-                    ctx.fillText('+' + ext1mm, xExt1, yPrimeiraH - 2);
+                    ctx.fillText('+' + mm + (alturaMm > 0 ? (' ↑' + alturaMm) : ''), xExt, yIni - 2);
                     ctx.restore();
                 }
-                if (ext2mm > 0) {
-                    const xExt2 = xUlt + ext2mm * escZ;
-                    ctx.strokeStyle = '#e74c3c'; ctx.lineWidth = 1.5;
-                    ctx.beginPath(); ctx.moveTo(xExt2, yPrimeiraH); ctx.lineTo(xExt2, yTopo); ctx.stroke();
-                    ctx.save();
-                    ctx.font = 'bold 9px Arial'; ctx.fillStyle = '#e67e22';
-                    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-                    ctx.fillText('+' + ext2mm, xExt2, yPrimeiraH - 2);
-                    ctx.restore();
-                }
+                if (ext1mm > 0) _desenharExt(xPrim - ext1mm * escZ, ext1mm, res.ext1h || 0, xPrim);
+                if (ext2mm > 0) _desenharExt(xUlt  + ext2mm * escZ, ext2mm, res.ext2h || 0, xUlt);
             }
 
             // ── Plataforma deste lado — usa res.plat ou tFace se disponível ──
@@ -7900,8 +7947,15 @@
             // eu tinha usado a medida do BURAKETO como se fosse a largura da
             // plataforma — dava o resultado certo nesta casa por coincidência,
             // mas pelo motivo errado.)
+            // v4.98: tem de ser IGUAL, não "cabe". O tesuri da face vizinha
+            // precisa cair exatamente em cima da coluna do vão — um tesuri de
+            // 600 passa 200 além de um vão de 400 e não se apoia nele.
+            // Por isso: norte W com um 400 na ponta só é absorvido se a face
+            // perpendicular for S (tesuri 400). Se ela também for W (tesuri
+            // 600), não há apoio e o 400 não deveria nem ficar na esquina —
+            // ali as colunas têm 5cm de diferença de altura.
             function cobertoNaEsquina(spanMm, platVizinha) {
-                return spanMm > 0 && spanMm <= tesuriDaFace(platVizinha);
+                return spanMm > 0 && spanMm === tesuriDaFace(platVizinha);
             }
             // Decide esquina por esquina qual das duas pontas fica coberta.
             // O perímetro vem na ordem sul → leste → norte → oeste, e cada face
