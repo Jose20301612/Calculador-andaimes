@@ -505,7 +505,7 @@
 
     <div class="container">
         <h1>🏗️ Calculador de Andaimes</h1>
-        <div class="version" style="background:#27ae60; color:white; padding:4px 8px; border-radius:4px; display:inline-block; font-weight:bold;">v5.03 - Esquina com WW (900 na ponta, apoio e sobreposição) + negarami 1 só</div>
+        <div class="version" style="background:#27ae60; color:white; padding:4px 8px; border-radius:4px; display:inline-block; font-weight:bold;">v5.09 - Inclinação da foto pela linha do GL (um toque, braço longo)</div>
 
         <div class="step" id="stepIndicator">Passo 1: Upload da Planta</div>
 
@@ -589,7 +589,9 @@
                                 <span style="font-size:12px; font-weight:800; color:#e67e22; text-align:center;" title="Quanto a extensão avança">+</span>
                                 <input type="number" id="mr-ext-oeste" placeholder="ext mm" min="0" title="Quanto a extensão avança (200/300/400/600)"
                                     style="width:100%; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0; box-sizing:border-box;">
-                                <span style="font-size:12px; font-weight:800; color:#e67e22; text-align:center;" title="Altura do GL onde a extensão começa">↑</span>
+                                <button type="button" id="mr-extm-oeste" onclick="mrAlternarModoExt('oeste')"
+                                    title="Para que serve a extensão — clique para trocar:\n↑ automático (regra: 1 andar → 2700 sem plataforma; 2+ → 1800 com plataforma)\n▬ com plataforma apoiada\n∅ só desvia a calha, sem plataforma"
+                                    style="width:13px; height:22px; padding:0; border:none; background:none; cursor:pointer; font-size:12px; font-weight:800; color:#e67e22; line-height:1;">↑</button>
                                 <input type="number" id="mr-exth-oeste" placeholder="alt mm" min="0" title="Altura do GL onde a extensão começa (ex: 2700)"
                                     style="width:100%; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0; box-sizing:border-box;">
                             </div>
@@ -607,7 +609,9 @@
                                 <span style="font-size:12px; font-weight:800; color:#e67e22; text-align:center;" title="Quanto a extensão avança">+</span>
                                 <input type="number" id="mr-ext-leste" placeholder="ext mm" min="0" title="Quanto a extensão avança (200/300/400/600)"
                                     style="width:100%; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0; box-sizing:border-box;">
-                                <span style="font-size:12px; font-weight:800; color:#e67e22; text-align:center;" title="Altura do GL onde a extensão começa">↑</span>
+                                <button type="button" id="mr-extm-leste" onclick="mrAlternarModoExt('leste')"
+                                    title="Para que serve a extensão — clique para trocar:\n↑ automático (regra: 1 andar → 2700 sem plataforma; 2+ → 1800 com plataforma)\n▬ com plataforma apoiada\n∅ só desvia a calha, sem plataforma"
+                                    style="width:13px; height:22px; padding:0; border:none; background:none; cursor:pointer; font-size:12px; font-weight:800; color:#e67e22; line-height:1;">↑</button>
                                 <input type="number" id="mr-exth-leste" placeholder="alt mm" min="0" title="Altura do GL onde a extensão começa (ex: 2700)"
                                     style="width:100%; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0; box-sizing:border-box;">
                             </div>
@@ -643,7 +647,9 @@
                                 <span style="font-size:12px; font-weight:800; color:#e67e22; text-align:center;" title="Quanto a extensão avança">+</span>
                                 <input type="number" id="mr-ext-norte" placeholder="ext mm" min="0" title="Quanto a extensão avança (200/300/400/600)"
                                     style="width:100%; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0; box-sizing:border-box;">
-                                <span style="font-size:12px; font-weight:800; color:#e67e22; text-align:center;" title="Altura do GL onde a extensão começa">↑</span>
+                                <button type="button" id="mr-extm-norte" onclick="mrAlternarModoExt('norte')"
+                                    title="Para que serve a extensão — clique para trocar:\n↑ automático (regra: 1 andar → 2700 sem plataforma; 2+ → 1800 com plataforma)\n▬ com plataforma apoiada\n∅ só desvia a calha, sem plataforma"
+                                    style="width:13px; height:22px; padding:0; border:none; background:none; cursor:pointer; font-size:12px; font-weight:800; color:#e67e22; line-height:1;">↑</button>
                                 <input type="number" id="mr-exth-norte" placeholder="alt mm" min="0" title="Altura do GL onde a extensão começa (ex: 2700)"
                                     style="width:100%; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0; box-sizing:border-box;">
                             </div>
@@ -661,7 +667,9 @@
                                 <span style="font-size:12px; font-weight:800; color:#e67e22; text-align:center;" title="Quanto a extensão avança">+</span>
                                 <input type="number" id="mr-ext-sul" placeholder="ext mm" min="0" title="Quanto a extensão avança (200/300/400/600)"
                                     style="width:100%; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0; box-sizing:border-box;">
-                                <span style="font-size:12px; font-weight:800; color:#e67e22; text-align:center;" title="Altura do GL onde a extensão começa">↑</span>
+                                <button type="button" id="mr-extm-sul" onclick="mrAlternarModoExt('sul')"
+                                    title="Para que serve a extensão — clique para trocar:\n↑ automático (regra: 1 andar → 2700 sem plataforma; 2+ → 1800 com plataforma)\n▬ com plataforma apoiada\n∅ só desvia a calha, sem plataforma"
+                                    style="width:13px; height:22px; padding:0; border:none; background:none; cursor:pointer; font-size:12px; font-weight:800; color:#e67e22; line-height:1;">↑</button>
                                 <input type="number" id="mr-exth-sul" placeholder="alt mm" min="0" title="Altura do GL onde a extensão começa (ex: 2700)"
                                     style="width:100%; padding:4px; border:1px solid #e67e22; border-radius:4px; font-size:11px; text-align:center; margin:0; box-sizing:border-box;">
                             </div>
@@ -1400,6 +1408,63 @@
                     <div id="status-escala" style="display:none; background:#d4edda; border:1px solid #27ae60; padding:8px; border-radius:6px; margin-top:8px; font-size:13px; font-weight:600; color:#155724;">
                         ✅ Escala calibrada: <span id="valor-escala"></span>
                     </div>
+
+                    <!-- v5.06: CONFERÊNCIAS DE ESCALA ─────────────────────────
+                         A foto é print reto de PDF, então a escala é a mesma na
+                         horizontal e na vertical. Cada medida conhecida que o
+                         usuário marcar dá outro palpite de px/mm. Com mais de um
+                         palpite dá para ver qual está destoando — é o que faz
+                         cada face bater com as outras nas esquinas.
+                         P1→P2 é a 1ª (horizontal, já existia). Aqui entram:
+                           • altura do kiso — a 1ª medida VERTICAL conhecida
+                           • medida livre  — para casa fora do padrão      -->
+                    <div id="painel-conferencias" style="display:none; margin-top:8px; background:#f4f6f7; border:1px solid #d5dbdb; border-radius:8px; padding:10px;">
+                        <div style="font-weight:700; font-size:13px; color:#2c3e50; margin-bottom:2px;">📐 Conferir a calibração</div>
+                        <div style="font-size:11px; color:#7f8c8d; margin-bottom:8px;">Opcional. Marque algo que você conhece e o programa compara com o que calibrou.</div>
+
+                        <!-- v5.09: alinhamento pela linha do GL ─────────────
+                             O GL é desenhado como reta horizontal por cima da
+                             linha do chão do desenho. Comparar as duas é fácil
+                             para o olho; marcar dois pontos com precisão não é.
+                             Então basta um toque na ponta que descolou. -->
+                        <div style="background:#fff; border:1px solid #e5e8e8; border-radius:6px; padding:8px; margin-bottom:7px;">
+                            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <button onclick="marcarDesvioGL()" style="background:#e74c3c; color:#fff; border:none; border-radius:5px; padding:7px 10px; font-size:12px; font-weight:700; width:auto;">📍 o GL não bate</button>
+                                <button onclick="limparDesvioGL()" style="background:#ecf0f1; color:#2c3e50; border:1px solid #bdc3c7; border-radius:5px; padding:5px 8px; font-size:11px; width:auto;">limpar</button>
+                            </div>
+                            <div id="res-conf-gl" style="font-size:11px; color:#7f8c8d; margin-top:6px;">Olhe a reta do GL na foto. Se na outra ponta ela descolou da linha do chão, toque lá onde a linha está de verdade.</div>
+                        </div>
+
+                        <!-- 1) altura do kiso (vertical) -->
+                        <div style="background:#fff; border:1px solid #e5e8e8; border-radius:6px; padding:8px; margin-bottom:7px;">
+                            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <button onclick="iniciarConferencia('kiso')" style="background:#16a085; color:#fff; border:none; border-radius:5px; padding:7px 10px; font-size:12px; font-weight:700; width:auto;">📏 marcar kiso</button>
+                                <span style="font-size:11px; color:#7f8c8d;">altura:</span>
+                                <input type="number" id="confKisoMm" value="450" oninput="atualizarConferencias()"
+                                    style="width:64px; padding:5px; border:1px solid #bdc3c7; border-radius:5px; font-size:13px; text-align:center;">
+                                <span style="font-size:11px; color:#aaa;">mm</span>
+                                <button onclick="usarAlturaKiso(450)" style="background:#ecf0f1; color:#2c3e50; border:1px solid #bdc3c7; border-radius:5px; padding:4px 7px; font-size:11px; width:auto;">450</button>
+                                <button onclick="usarAlturaKiso(300)" style="background:#ecf0f1; color:#2c3e50; border:1px solid #bdc3c7; border-radius:5px; padding:4px 7px; font-size:11px; width:auto;">300</button>
+                            </div>
+                            <div id="res-conf-kiso" style="font-size:11px; color:#7f8c8d; margin-top:6px;">Marque o alto e a base do kiso (dois toques).</div>
+                        </div>
+
+                        <!-- 2) medida livre (dois pontos quaisquer) -->
+                        <div style="background:#fff; border:1px solid #e5e8e8; border-radius:6px; padding:8px;">
+                            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <button onclick="iniciarConferencia('livre')" style="background:#8e44ad; color:#fff; border:none; border-radius:5px; padding:7px 10px; font-size:12px; font-weight:700; width:auto;">📏 medida livre</button>
+                                <span style="font-size:11px; color:#7f8c8d;">vale:</span>
+                                <input type="number" id="confLivreMm" placeholder="mm" oninput="atualizarConferencias()"
+                                    style="width:80px; padding:5px; border:1px solid #bdc3c7; border-radius:5px; font-size:13px; text-align:center;">
+                                <span style="font-size:11px; color:#aaa;">mm</span>
+                                <label style="font-size:11px; color:#7f8c8d; display:flex; align-items:center; gap:3px;">
+                                    <input type="checkbox" id="confLivreDiag" onchange="atualizarConferencias()" style="width:auto; margin:0;">
+                                    ⤢ diagonal
+                                </label>
+                            </div>
+                            <div id="res-conf-livre" style="font-size:11px; color:#7f8c8d; margin-top:6px;">Dois pontos quaisquer, e você digita quanto vale entre eles. A linha trava no eixo (reta) — marque “diagonal” só se a medida for em rampa.</div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Configurações de altura -->
@@ -1865,6 +1930,21 @@
             }
         }
 
+        // ── v5.04: para que serve a extensão, no Modo Rápido ───────────────
+        // No modo normal isso é automático (regraExtensao). Aqui, como o
+        // programa não conhece o terreno, o botãozinho de cada face deixa
+        // dizer na mão. '' = segue a regra.
+        var mrExtModo = { oeste:'', leste:'', norte:'', sul:'' };
+        function mrAlternarModoExt(lado) {
+            const ciclo = { '':'plat', 'plat':'calha', 'calha':'' };
+            mrExtModo[lado] = ciclo[mrExtModo[lado] || ''];
+            const b = document.getElementById('mr-extm-' + lado);
+            if (!b) return;
+            const m = mrExtModo[lado];
+            b.textContent = (m === 'plat') ? '▬' : (m === 'calha') ? '∅' : '↑';
+            b.style.color = (m === 'plat') ? '#27ae60' : (m === 'calha') ? '#999' : '#e67e22';
+        }
+
         function aplicarModoRapido() {
             // v4.89: a sequência do PAR é mrBase. A caixa pode estar mostrando
             // a ordem de uma face (botão N/S/L/O ligado), então não serve aqui.
@@ -1896,6 +1976,9 @@
             var ehOeste = parseInt(document.getElementById('mr-exth-oeste').value) || 0;
             var ehLeste = parseInt(document.getElementById('mr-exth-leste').value) || 0;
             var ehNorte = parseInt(document.getElementById('mr-exth-norte').value) || 0;
+            // v5.04: para que serve cada extensão ('' = regra automática)
+            var emOeste = mrExtModo.oeste, emLeste = mrExtModo.leste;
+            var emNorte = mrExtModo.norte, emSul = mrExtModo.sul;
             var ehSul   = parseInt(document.getElementById('mr-exth-sul').value)   || 0;
 
             // Bug #16 (v4.12): plataforma de cada face = T da PRÓPRIA face
@@ -1920,10 +2003,10 @@
             const _sNorte = mrSpansDaFace('norte');
             const _sLeste = mrSpansDaFace('leste');
             const _sOeste = mrSpansDaFace('oeste');
-            resultadosCalc['sul']   = { spans: _sSul.length   ? _sSul   : spansNS.slice(),           t1: tOeste, t2: tLeste, plat: platSul,   tDaFace: tSul,   avisos: [], ext1: extOeste, ext2: extLeste, ext1h: ehOeste, ext2h: ehLeste };
-            resultadosCalc['norte'] = { spans: _sNorte.length ? _sNorte : spansNS.slice().reverse(), t1: tLeste, t2: tOeste, plat: platNorte, tDaFace: tNorte, avisos: [], ext1: extLeste, ext2: extOeste, ext1h: ehLeste, ext2h: ehOeste };
-            resultadosCalc['leste'] = { spans: _sLeste.length ? _sLeste : spansLO.slice().reverse(), t1: tSul,   t2: tNorte, plat: platLeste, tDaFace: tLeste, avisos: [], ext1: extSul, ext2: extNorte, ext1h: ehSul, ext2h: ehNorte };
-            resultadosCalc['oeste'] = { spans: _sOeste.length ? _sOeste : spansLO.slice(),           t1: tNorte, t2: tSul,   plat: platOeste, tDaFace: tOeste, avisos: [], ext1: extNorte, ext2: extSul, ext1h: ehNorte, ext2h: ehSul };
+            resultadosCalc['sul']   = { spans: _sSul.length   ? _sSul   : spansNS.slice(),           t1: tOeste, t2: tLeste, plat: platSul,   tDaFace: tSul,   avisos: [], ext1: extOeste, ext2: extLeste, ext1h: ehOeste, ext2h: ehLeste, ext1modo: emOeste, ext2modo: emLeste };
+            resultadosCalc['norte'] = { spans: _sNorte.length ? _sNorte : spansNS.slice().reverse(), t1: tLeste, t2: tOeste, plat: platNorte, tDaFace: tNorte, avisos: [], ext1: extLeste, ext2: extOeste, ext1h: ehLeste, ext2h: ehOeste, ext1modo: emLeste, ext2modo: emOeste };
+            resultadosCalc['leste'] = { spans: _sLeste.length ? _sLeste : spansLO.slice().reverse(), t1: tSul,   t2: tNorte, plat: platLeste, tDaFace: tLeste, avisos: [], ext1: extSul, ext2: extNorte, ext1h: ehSul, ext2h: ehNorte, ext1modo: emSul, ext2modo: emNorte };
+            resultadosCalc['oeste'] = { spans: _sOeste.length ? _sOeste : spansLO.slice(),           t1: tNorte, t2: tSul,   plat: platOeste, tDaFace: tOeste, avisos: [], ext1: extNorte, ext2: extSul, ext1h: ehNorte, ext2h: ehSul, ext1modo: emNorte, ext2modo: emSul };
 
             beiraisCalc = { norte: 0, sul: 0, leste: 0, oeste: 0 };
             // comp/larg = soma dos spans — referência para calibração 1:100
@@ -4945,6 +5028,38 @@
                         ctx.strokeStyle='#27ae60'; ctx.lineWidth=1; ctx.setLineDash([8,5]); ctx.stroke(); ctx.setLineDash([]);
                     }
                     // Pins C1, C2, C3 (calhas e cume do telhado com 2 inclinações)
+                    // v5.06: pontos das conferências de escala
+                    (function(){
+                        function _pc(p, txt, cor) {
+                            if (p) desenharPinCruz(ctx, p.x*z + paddingLeft, p.y*z, txt, cor);
+                        }
+                        function _liga(cf, cor) {
+                            if (!cf || !cf.a || !cf.b) return;
+                            ctx.save();
+                            ctx.strokeStyle = cor; ctx.lineWidth = 1.5; ctx.setLineDash([4,3]);
+                            ctx.beginPath();
+                            ctx.moveTo(cf.a.x*z + paddingLeft, cf.a.y*z);
+                            ctx.lineTo(cf.b.x*z + paddingLeft, cf.b.y*z);
+                            ctx.stroke(); ctx.restore();
+                        }
+                        // v5.09: ponto que diz onde a linha do chão realmente
+                        // está, e o traço ligando ele ao GL — é a divergência
+                        // que o usuário viu desenhada.
+                        if (calib.pGLajuste && calib.p3) {
+                            ctx.save();
+                            ctx.strokeStyle = '#e74c3c'; ctx.lineWidth = 1.5; ctx.setLineDash([5,3]);
+                            ctx.beginPath();
+                            ctx.moveTo(calib.p3.x*z + paddingLeft, calib.p3.y*z);
+                            ctx.lineTo(calib.pGLajuste.x*z + paddingLeft, calib.pGLajuste.y*z);
+                            ctx.stroke(); ctx.restore();
+                            desenharPinCruz(ctx, calib.pGLajuste.x*z + paddingLeft,
+                                            calib.pGLajuste.y*z, 'GL?', '#e74c3c');
+                        }
+                        const ck = calib.confKiso, cl = calib.confLivre;
+                        _liga(ck, '#16a085'); _liga(cl, '#8e44ad');
+                        if (ck) { _pc(ck.a, 'K1', '#16a085'); _pc(ck.b, 'K2', '#16a085'); }
+                        if (cl) { _pc(cl.a, 'L1', '#8e44ad'); _pc(cl.b, 'L2', '#8e44ad'); }
+                    })();
                     if (calib.pc1) desenharPinCruz(ctx, calib.pc1.x*z + paddingLeft, calib.pc1.y*z, 'C1', '#9b59b6');
                     if (calib.pc2) desenharPinCruz(ctx, calib.pc2.x*z + paddingLeft, calib.pc2.y*z, 'C2', '#9b59b6');
                     if (calib.pc3) desenharPinCruz(ctx, calib.pc3.x*z + paddingLeft, calib.pc3.y*z, 'C3', '#9b59b6');
@@ -5166,7 +5281,12 @@
         function _eixoFoto(calib) {
             if (!calib || !calib._nivelar) return null;           // ← chave do nivelamento
             if (!calib.p1 || !calib.p2 || !calib.escala) return null;
-            var dx = calib.p2.x - calib.p1.x, dy = calib.p2.y - calib.p1.y;
+            // v5.09: a inclinação vem da melhor reta disponível — o ponto de
+            // ajuste do GL quando existe (braço longo, comparação visual),
+            // senão o P1→P2 de sempre.
+            var r = retaDaFoto(calib);
+            if (!r) return null;
+            var dx = r.b.x - r.a.x, dy = r.b.y - r.a.y;
             var L = Math.sqrt(dx*dx + dy*dy);
             if (!L) return null;
             if (Math.abs(dy) / L > _NIVEL_MAX_SEN) return null;   // não é horizontal
@@ -5182,25 +5302,195 @@
             return Math.abs(Math.atan2(dy, Math.abs(dx))) * 180 / Math.PI;
         }
 
+        // v5.08: o ângulo que interessa para decidir sobre o nivelamento é o do
+        // TOQUE, não o do P2 já travado. Depois da trava o P2 fica sempre na
+        // horizontal, então o ângulo daria 0 sempre.
+        function anguloBrutoP2(calib) {
+            if (!calib || !calib.p1) return 0;
+            var alvo = calib._p2Bruto || calib.p2;
+            if (!alvo) return 0;
+            return anguloP1P2({ p1: calib.p1, p2: alvo });
+        }
+
+        // ── v5.09: DE ONDE SAI A INCLINAÇÃO DA FOTO ────────────────────────
+        // Até aqui vinha só do P1→P2 — dois toques de dedo, e com eles não dá
+        // para separar "foto torta" de "toque escorregou".
+        //
+        // Jeito melhor: o GL já é desenhado como uma reta perfeitamente
+        // horizontal atravessando a foto, logo em cima da linha do chão do
+        // desenho. Então o usuário não precisa MARCAR com precisão — precisa
+        // só COMPARAR, que o olho faz muito melhor: se na outra ponta a reta
+        // desenhada descolou da linha do chão, ele toca ali onde a linha
+        // realmente está. Esse único ponto define a inclinação, e com o braço
+        // mais longo que existe na foto (a largura inteira), que é o que dá a
+        // melhor precisão angular.
+        var _ERRO_TOQUE_PX = 2;      // erro típico de um toque de dedo
+        function retaDaFoto(calib) {
+            if (!calib) return null;
+            if (calib.p3 && calib.pGLajuste) {
+                return { a: calib.p3, b: calib.pGLajuste, fonte: 'GL' };
+            }
+            var alvo = calib ? (calib._p2Bruto || calib.p2) : null;
+            if (calib.p1 && alvo) return { a: calib.p1, b: alvo, fonte: 'P1P2' };
+            return null;
+        }
+        // ângulo com sinal (para girar) — positivo = ponta direita mais baixa
+        function anguloFotoSinal(calib) {
+            var r = retaDaFoto(calib);
+            if (!r) return 0;
+            var dx = r.b.x - r.a.x, dy = r.b.y - r.a.y;
+            if (dx < 0) { dx = -dx; dy = -dy; }
+            if (!dx && !dy) return 0;
+            return Math.atan2(dy, dx);
+        }
+        function anguloDaFoto(calib) {
+            return Math.abs(anguloFotoSinal(calib)) * 180 / Math.PI;
+        }
+        // Margem: quanto um toque torto ainda pode estar mentindo. Braço curto
+        // = margem grande = a leitura não vale nada.
+        function margemAnguloFoto(calib) {
+            var r = retaDaFoto(calib);
+            if (!r) return 90;
+            var dx = Math.abs(r.b.x - r.a.x);
+            if (dx < 1) return 90;
+            return Math.atan2(_ERRO_TOQUE_PX, dx) * 180 / Math.PI;
+        }
+        // Começa a marcação do ponto que diz onde a linha do chão REALMENTE está
+        function marcarDesvioGL() {
+            var calib = calibData[ladoAtual];
+            if (!calib || !calib.p3) { alert('Marque o GL primeiro.'); return; }
+            calib.pGLajuste = null;
+            calib.estado = 'aguardando_gla';
+            mostrarStatusCalib('📍 Olhe a linha do GL na foto. Toque <strong>na outra ponta</strong>, '
+                + 'exatamente onde a linha do chão do desenho está de verdade.');
+            document.getElementById('btn-confirmar-ponto-wrap').style.display = 'none';
+            redrawCanvas(ladoAtual);
+        }
+        function limparDesvioGL() {
+            var calib = calibData[ladoAtual];
+            if (!calib) return;
+            calib.pGLajuste = null;
+            atualizarAvisoNivel(); atualizarConferencias(); redrawCanvas(ladoAtual);
+        }
+
+        // ── v5.08: ENDIREITAR A FOTO ───────────────────────────────────────
+        // O nivelar NÃO mexe na imagem: ele só passa a medir em relação à reta
+        // P1→P2 em vez da tela. Para uma foto de papel pouco torta isso basta.
+        // Para uma foto BEM torta não basta: as linhas do andaime continuam
+        // sendo desenhadas na horizontal da tela, por cima de uma casa
+        // inclinada — fica difícil de ler e de marcar os pontos.
+        //
+        // Aqui a imagem é girada de verdade, pelo ângulo de P1→P2, e os pinos
+        // já marcados são levados junto. Depois disso a foto se comporta como
+        // um print reto: o nivelamento sai de cena e não é mais preciso.
+        function _baseWatual() {
+            const c = document.getElementById('canvas-container');
+            const w = c ? (c.clientWidth || c.offsetWidth || 0) : 0;
+            return Math.min(750, w > 10 ? w - 4 : (window.innerWidth - 50) || 320);
+        }
+        function endireitarFoto() {
+            const lado = ladoAtual, calib = calibData[lado], img = fotosData[lado];
+            if (!img) { alert('Carregue a foto primeiro.'); return; }
+            if (!calib || !calib.p1 || !calib.p2) { alert('Marque P1 e P2 primeiro — é a reta que diz o quanto a foto está torta.'); return; }
+            // v5.09: gira pela melhor reta que existir (GL ajustado > P1→P2).
+            // x e y lógicos têm a mesma escala, então o ângulo lógico é o da imagem
+            const ang = anguloFotoSinal(calib);
+            if (Math.abs(ang) < 0.0017) { alert('A foto já está reta (menos de 0,1°).'); return; }
+
+            const w = img.width, h = img.height;
+            const cos = Math.cos(-ang), sin = Math.sin(-ang);
+            const W2 = Math.abs(w * cos) + Math.abs(h * sin);
+            const H2 = Math.abs(w * sin) + Math.abs(h * cos);
+            const cv = document.createElement('canvas');
+            cv.width = Math.round(W2); cv.height = Math.round(H2);
+            const cx = cv.getContext('2d');
+            cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+            cx.translate(W2 / 2, H2 / 2);
+            cx.rotate(-ang);
+            cx.drawImage(img, -w / 2, -h / 2);
+
+            // leva os pinos junto: lógico → px da imagem → gira → lógico novo
+            const baseW = _baseWatual();
+            const kIn = w / baseW, kOut = baseW / W2;
+            function girar(p) {
+                if (!p) return p;
+                const ix = p.x * kIn - w / 2, iy = p.y * kIn - h / 2;
+                const rx = ix * cos - iy * sin + W2 / 2;
+                const ry = ix * sin + iy * cos + H2 / 2;
+                return { x: rx * kOut, y: ry * kOut };
+            }
+            // O P2 que vale aqui é o do TOQUE (a reta real da foto). O P2
+            // travado é derivado dele, então é recalculado depois de girar —
+            // girá-lo direto inclinaria de volta o que a rotação endireitou.
+            const _brutoAntes = calib._p2Bruto || calib.p2;
+            ['p1','p3','pc1','pc2','pc3','pdiv','pdz1','pdz2','pGLajuste'].forEach(function(k){
+                if (calib[k]) calib[k] = girar(calib[k]);
+            });
+            const _brutoDepois = girar(_brutoAntes);
+            if (Array.isArray(calib._pdivs)) calib._pdivs = calib._pdivs.map(girar);
+            ['confKiso','confLivre'].forEach(function(k){
+                if (calib[k]) { calib[k].a = girar(calib[k].a); calib[k].b = girar(calib[k].b); }
+            });
+            // P1→P2 agora está reto de verdade; o nivelamento não faz mais falta
+            calib.p2 = { x: _brutoDepois.x, y: calib.p1.y };
+            calib._p2Bruto = { x: _brutoDepois.x, y: _brutoDepois.y };
+            calib._p2DesvioPx = Math.abs(_brutoDepois.y - calib.p1.y);
+            calib._nivelar = false;
+            calib._endireitada = (calib._endireitada || 0) + Math.abs(ang) * 180 / Math.PI;
+            // a escala vem da distância P1→P2, que a rotação preserva, mas o
+            // zoom lógico mudou junto com a largura da imagem
+            if (calib.medidaRef > 0 && calib.p1 && calib.p2) {
+                const dx = calib.p2.x - calib.p1.x, dy = calib.p2.y - calib.p1.y;
+                calib.escala = Math.sqrt(dx*dx + dy*dy) / calib.medidaRef;
+            }
+            fotosData[lado] = cv;          // só img.width/height são usados
+            atualizarAvisoNivel();
+            try { atualizarConferencias(); } catch(e) {}
+            redrawCanvas(lado);
+            mostrarStatusCalib('✅ Foto endireitada em <strong>'
+                + (Math.abs(ang) * 180 / Math.PI).toFixed(1)
+                + '°</strong>. Confira se os pinos continuam no lugar certo.');
+        }
+
         // Liga/desliga o nivelamento da face atual.
         function alternarNivelar() {
             var calib = calibData[ladoAtual];
             if (!calib) return;
             calib._nivelar = !calib._nivelar;
+            // v5.08: ao LIGAR, devolve o P2 do toque original — é dele que sai
+            // a inclinação. Ao DESLIGAR, volta a travar na horizontal.
+            if (calib.p1 && calib._p2Bruto) {
+                calib.p2 = calib._nivelar
+                    ? { x: calib._p2Bruto.x, y: calib._p2Bruto.y }
+                    : { x: calib._p2Bruto.x, y: calib.p1.y };
+                // a escala vem da distância P1→P2, que acabou de mudar
+                if (calib.medidaRef > 0) {
+                    var dx = calib.p2.x - calib.p1.x, dy = calib.p2.y - calib.p1.y;
+                    calib.escala = Math.sqrt(dx*dx + dy*dy) / calib.medidaRef;
+                }
+            }
             atualizarAvisoNivel();
+            try { atualizarConferencias(); } catch(e) {}
             redrawCanvas(ladoAtual);
         }
 
         // Faixa de aviso: só aparece se P1→P2 saiu bem fora do nível.
         // Num screenshot de PDF isso não acontece, então ela fica invisível e
         // o fluxo normal não muda em nada.
-        var _NIVEL_AVISO_GRAUS = 0.6;
+        // v5.10: 0,6° parecia pouco, mas numa face de 9100mm vira 95mm de erro na
+        // ponta oposta. O piso real é a própria margem do toque (~0,2°), então
+        // abaixo de 0,3° a leitura é ruído; daí para cima, avisa.
+        var _NIVEL_AVISO_GRAUS = 0.3;
+        // v5.10: era 2.0, e a foto real do usuário tinha 1,50° — o botão nem
+        // aparecia, num caso que vale 238mm de erro. O limiar passa a ser o
+        // mesmo do aviso: se dá para medir, dá para endireitar.
+        var _NIVEL_ENDIREITAR_GRAUS = 0.3;
         function atualizarAvisoNivel() {
             var el = document.getElementById('aviso-nivel');
             if (!el) return;
             var calib = calibData[ladoAtual];
             if (!calib || !calib.p1 || !calib.p2) { el.style.display = 'none'; return; }
-            var g = anguloP1P2(calib);
+            var g = anguloDaFoto(calib);    // v5.09: GL ajustado se houver, senão P1→P2
             // v4.85: enquanto o nivelamento estiver LIGADO, a faixa fica
             // sempre visível — inclusive depois de calibrar. Antes ela sumia
             // junto com a mensagem de status, então quem tocasse no botão uma
@@ -5210,7 +5500,14 @@
             var btn = '<button onclick="alternarNivelar()" style="background:'
                 + (calib._nivelar ? '#27ae60' : '#5dade2')
                 + ';color:#fff;border:none;border-radius:5px;padding:5px 10px;font-size:11px;font-weight:700;width:auto;margin-top:5px;">'
-                + (calib._nivelar ? '✓ Nivelando — desligar' : '📐 Nivelar a foto') + '</button>';
+                + (calib._nivelar ? '✓ Nivelando — desligar' : '📐 Nivelar a foto') + '</button>'
+                // v5.08: para foto MUITO torta, nivelar não basta — as linhas
+                // continuam horizontais por cima de uma casa inclinada.
+                + (g >= _NIVEL_ENDIREITAR_GRAUS
+                   ? '<button onclick="endireitarFoto()" style="background:#8e44ad;color:#fff;border:none;'
+                     + 'border-radius:5px;padding:5px 10px;font-size:11px;font-weight:700;width:auto;'
+                     + 'margin-top:5px;margin-left:5px;">🔄 endireitar a foto</button>'
+                   : '');
             el.innerHTML = (calib._nivelar
                 ? 'Alturas sendo medidas em relação à reta <strong>P1→P2</strong> ('
                   + g.toFixed(1) + '°), e não à tela.'
@@ -5573,6 +5870,7 @@
                 vl.textContent = `${calib.tipo==='auto'?'⚡ Auto':'🖱 Manual'} — ${calib.escala.toFixed(4)} px/mm | GL ✅`;
                 document.getElementById('btn-limpar-pontos').style.display='inline-block';
             } else { el.style.display='none'; }
+            try { atualizarConferencias(); } catch(e) {}   // v5.06
         }
 
         // ── Carregar foto ─────────────────────────────────────────────
@@ -5583,7 +5881,7 @@
                 const imgObj=new Image();
                 imgObj.onload=()=>{
                     fotosData[ladoAtual]=imgObj;
-                    calibData[ladoAtual]={estado:'aguardando_p1',p1:null,p2:null,p3:null,pc1:null,pc2:null,pc3:null,escala:null,pinAtivo:null};
+                    calibData[ladoAtual]={estado:'aguardando_p1',p1:null,p2:null,p3:null,pc1:null,pc2:null,pc3:null,escala:null,confKiso:null,confLivre:null,pinAtivo:null};
                     // Foto nova = face do zero: desliga degrau/2incl (senão o modo
                     // ficava ligado invisível e o fluxo pulava pro divisor após o GL)
                     delete temDegrauData[ladoAtual];
@@ -5784,11 +6082,17 @@
                     atualizarBadges('confirmando_p1');
 
                 } else if (estado === 'aguardando_p2' || estado === 'confirmando_p2') {
-                    calib.p2 = pos;
+                    // v5.07: P2 trava na horizontal de P1 (print reto de PDF).
+                    // No P1→P2 isso quase não muda a escala — a medida é longa,
+                    // e 4px de desvio em 455px dão 0,004%. O ganho é outro:
+                    // acertar o ponto fica fácil, e o desvio que o dedo fez
+                    // vira detector de foto torta (ver avisoP2Torto).
+                    calib.p2 = travarP2(calib, pos);
                     calib.estado = 'confirmando_p2';
                     redrawCanvas(lado);
                     document.getElementById('btn-confirmar-ponto').textContent = '✓ Confirmar P2';
-                    document.getElementById('hint-confirmar').textContent = 'Ajuste P2 tocando na foto → confirme aqui';
+                    document.getElementById('hint-confirmar').textContent = avisoP2Torto(calib)
+                        || 'Ajuste P2 tocando na foto → confirme aqui';
                     document.getElementById('btn-confirmar-ponto-wrap').style.display = 'block';
                     atualizarBadges('confirmando_p2');
 
@@ -5827,6 +6131,38 @@
                     document.getElementById('hint-confirmar').textContent = 'Ajuste C3 (calha direita) → confirme aqui';
                     document.getElementById('btn-confirmar-ponto-wrap').style.display = 'block';
                     atualizarBadges('confirmando_c3');
+
+                // v5.09: ponto que diz onde a linha do chão realmente está
+                } else if (estado === 'aguardando_gla' || estado === 'confirmando_gla') {
+                    calib.pGLajuste = pos;
+                    calib.estado = 'confirmando_gla';
+                    redrawCanvas(lado);
+                    document.getElementById('btn-confirmar-ponto').textContent = '✓ Confirmar desvio do GL';
+                    document.getElementById('hint-confirmar').textContent =
+                        'Inclinação lida: ' + anguloDaFoto(calib).toFixed(2) + '° ± '
+                        + margemAnguloFoto(calib).toFixed(2) + '°';
+                    document.getElementById('btn-confirmar-ponto-wrap').style.display = 'block';
+
+                // v5.06: pontos das conferências de escala (kiso e medida livre)
+                } else if (estado === 'aguardando_k1' || estado === 'confirmando_k1'
+                        || estado === 'aguardando_k2' || estado === 'confirmando_k2'
+                        || estado === 'aguardando_l1' || estado === 'confirmando_l1'
+                        || estado === 'aguardando_l2' || estado === 'confirmando_l2') {
+                    const _qual = (estado.indexOf('_k') > 0) ? 'kiso' : 'livre';
+                    const _seg  = estado.charAt(estado.length - 1);   // '1' ou '2'
+                    const _cf   = confDaCalib(_qual);
+                    // v5.06: o 2º ponto é travado no eixo do 1º — a medida
+                    // conhecida é reta, então tremida de lado é só erro.
+                    _cf[_seg === '1' ? 'a' : 'b'] =
+                        (_seg === '2') ? confTravarEixo(_qual, _cf.a, pos) : pos;
+                    calib.estado = 'confirmando_' + (_qual === 'kiso' ? 'k' : 'l') + _seg;
+                    redrawCanvas(lado);
+                    const _rot = (_qual === 'kiso')
+                        ? (_seg === '1' ? 'alto do kiso' : 'base do kiso')
+                        : (_seg === '1' ? '1º ponto' : '2º ponto');
+                    document.getElementById('btn-confirmar-ponto').textContent = '✓ Confirmar ' + _rot;
+                    document.getElementById('hint-confirmar').textContent = 'Ajuste tocando na foto → confirme aqui';
+                    document.getElementById('btn-confirmar-ponto-wrap').style.display = 'block';
 
                 } else if (estado === 'aguardando_div' || estado === 'confirmando_div') {
                     calib.pdiv = pos; calib.estado = 'confirmando_div'; redrawCanvas(lado);
@@ -5939,6 +6275,32 @@
                 mostrarStatusCalib('📍 Toque na foto para marcar o <strong>CUME (C2)</strong><br><span style="font-size:11px; color:#27ae60;">Ponto mais alto do telhado</span>');
                 atualizarBadges('aguardando_c2');
             
+            // v5.06: conferências de escala — 1º ponto chama o 2º; o 2º fecha
+            // e já mostra o resultado da comparação.
+            } else if (calib.estado === 'confirmando_gla') {
+                calib.estado = 'calibrado';
+                document.getElementById('btn-confirmar-ponto-wrap').style.display = 'none';
+                atualizarAvisoNivel();
+                try { atualizarConferencias(); } catch(e) {}
+                redrawCanvas(ladoAtual);
+                mostrarStatusCalib('✅ Desvio marcado: a foto está <strong>'
+                    + anguloDaFoto(calib).toFixed(2) + '°</strong> fora do nível.');
+
+            } else if (calib.estado === 'confirmando_k1' || calib.estado === 'confirmando_l1') {
+                const _q = (calib.estado === 'confirmando_k1') ? 'kiso' : 'livre';
+                calib.estado = (_q === 'kiso') ? 'aguardando_k2' : 'aguardando_l2';
+                document.getElementById('btn-confirmar-ponto-wrap').style.display = 'none';
+                mostrarStatusCalib(_q === 'kiso'
+                    ? '📍 Agora toque na <strong>BASE do kiso</strong> (onde encosta no chão)'
+                    : '📍 Agora toque no <strong>2º ponto</strong>');
+
+            } else if (calib.estado === 'confirmando_k2' || calib.estado === 'confirmando_l2') {
+                calib.estado = 'calibrado';
+                document.getElementById('btn-confirmar-ponto-wrap').style.display = 'none';
+                mostrarStatusCalib('✅ Conferência marcada — veja o resultado no painel da escala.');
+                atualizarConferencias();
+                redrawCanvas(ladoAtual);
+
             } else if (calib.estado === 'confirmando_c2') {
                 // C2 confirmado → vai para C3
                 calib.estado = 'aguardando_c3';
@@ -6109,6 +6471,208 @@
             if (el) { el.value = v; conferirModulo(); }
         }
 
+        // ── v5.06: CONFERÊNCIAS DE ESCALA ──────────────────────────────────
+        // A escala sai de P1→P2: uma medida só, marcada no dedo, num print
+        // separado por face. Erro de alguns pixels ali vira dezenas de mm na
+        // altura da calha — e como cada face é calibrada sozinha, cada lado
+        // chegava numa altura diferente para a MESMA calha. Resultado: as
+        // plataformas caíam em alturas diferentes e não se encontravam na
+        // esquina.
+        //
+        // Aqui o usuário marca outras medidas que ele CONHECE. Como o print é
+        // reto, a escala é a mesma na horizontal e na vertical, então cada
+        // medida dá outro palpite de px/mm:
+        //   • altura do kiso (450, às vezes 300) — a 1ª referência VERTICAL
+        //   • medida livre — dois pontos e o valor digitado, para casa que
+        //     foge do padrão
+        // O programa só compara e sugere. Trocar a escala é decisão sua.
+        const CONF_TOLERANCIA_PCT = 1.0;   // até 1% = marcação de dedo, não erro
+
+        function confDaCalib(qual) {
+            const c = calibData[ladoAtual];
+            if (!c) return null;
+            const k = (qual === 'kiso') ? 'confKiso' : 'confLivre';
+            if (!c[k]) c[k] = { a: null, b: null };
+            return c[k];
+        }
+        function confMmDigitado(qual) {
+            const el = document.getElementById(qual === 'kiso' ? 'confKisoMm' : 'confLivreMm');
+            const v = el ? parseInt(el.value) : NaN;
+            return (isNaN(v) || v <= 0) ? 0 : v;
+        }
+        function usarAlturaKiso(v) {
+            const el = document.getElementById('confKisoMm');
+            if (el) { el.value = v; atualizarConferencias(); }
+        }
+        // v5.06: TRAVA DE EIXO. A distância é medida pela hipotenusa, então um
+        // desvio de lado soma erro à toa: num kiso de 450mm (22px), 3px de
+        // tremida lateral já inflam a medida em ~1%. Como a medida que se
+        // conhece é sempre reta — o kiso é vertical, uma medida de planta é
+        // horizontal — o 2º ponto é puxado para o eixo do 1º.
+        //   kiso  → sempre vertical
+        //   livre → eixo dominante (o maior deslocamento manda), salvo se o
+        //           usuário pedir diagonal (medida em rampa/telhado)
+        function confTravarEixo(qual, a, b) {
+            if (!a || !b) return b;
+            if (qual === 'kiso') return { x: a.x, y: b.y };          // só vertical
+            const livre = document.getElementById('confLivreDiag');
+            if (livre && livre.checked) return b;                     // diagonal
+            return (Math.abs(b.x - a.x) >= Math.abs(b.y - a.y))
+                ? { x: b.x, y: a.y }                                  // horizontal
+                : { x: a.x, y: b.y };                                 // vertical
+        }
+        // ── v5.07: P1→P2 reto ──────────────────────────────────────────────
+        // Num print reto de PDF a base da parede é horizontal na imagem, então
+        // P2 é puxado para a altura de P1. Se o usuário ligou o modo nivelar
+        // (foto do papel, que sai torta de propósito), a inclinação é a própria
+        // informação — aí não trava nada.
+        const P2_DESVIO_AVISO_PCT = 2.0;   // ~1,1 grau. Abaixo disso é erro de dedo,
+                                   // e avisar à toa ensina a ignorar o aviso.
+        function travarP2(calib, pos) {
+            if (!calib || !calib.p1) return pos;
+            if (calib._nivelar) { calib._p2Bruto = { x: pos.x, y: pos.y }; return pos; }
+            calib._p2DesvioPx = Math.abs(pos.y - calib.p1.y);
+            // v5.08: guardar o toque CRU. Sem isso a trava apagava a
+            // inclinação e a faixa do "Nivelar a foto" nunca mais aparecia —
+            // justamente no caso em que ela é necessária.
+            calib._p2Bruto = { x: pos.x, y: pos.y };
+            return { x: pos.x, y: calib.p1.y };
+        }
+        // O desvio que o dedo fez não é erro de escala — é pista de foto torta.
+        function avisoP2Torto(calib) {
+            if (!calib || !calib.p1 || !calib.p2 || calib._nivelar) return '';
+            const dx  = Math.abs(calib.p2.x - calib.p1.x);
+            const dev = calib._p2DesvioPx || 0;
+            if (!dx || !dev) return '';
+            const pct = dev / dx * 100;
+            if (pct < P2_DESVIO_AVISO_PCT) return '';
+            return '⚠️ Seu toque caiu ' + pct.toFixed(1) + '% fora da linha de P1. '
+                 + 'Se a base da parede está mesmo inclinada na foto, recomece com o modo nivelar ligado.';
+        }
+
+        // px entre os dois pontos, na escala original da foto (sem zoom)
+        function confDistPx(cf) {
+            if (!cf || !cf.a || !cf.b) return 0;
+            const dx = cf.b.x - cf.a.x, dy = cf.b.y - cf.a.y;
+            return Math.sqrt(dx * dx + dy * dy);
+        }
+        function iniciarConferencia(qual) {
+            const c = calibData[ladoAtual];
+            if (!c || !c.escala) { alert('Calibre a escala (P1→P2) primeiro.'); return; }
+            const cf = confDaCalib(qual);
+            cf.a = null; cf.b = null;
+            c.estado = (qual === 'kiso') ? 'aguardando_k1' : 'aguardando_l1';
+            mostrarStatusCalib(qual === 'kiso'
+                ? '📍 Toque no <strong>ALTO do kiso</strong> (onde o concreto encontra a parede)'
+                : '📍 Toque no <strong>1º ponto</strong> da medida que você conhece');
+            document.getElementById('btn-confirmar-ponto-wrap').style.display = 'none';
+            redrawCanvas(ladoAtual);
+        }
+        // Monta o texto de uma conferência e devolve a escala que ela dá
+        function _linhaConferencia(qual, elId) {
+            const el = document.getElementById(elId);
+            if (!el) return null;
+            const c = calibData[ladoAtual];
+            const cf = (c && c[qual === 'kiso' ? 'confKiso' : 'confLivre']) || null;
+            const mm = confMmDigitado(qual);
+            const px = confDistPx(cf);
+            if (!px || !mm) {
+                el.style.color = '#7f8c8d';
+                el.innerHTML = (qual === 'kiso')
+                    ? 'Marque o alto e a base do kiso (dois toques).'
+                    : 'Dois pontos quaisquer, e você digita quanto vale entre eles.';
+                return null;
+            }
+            const escNova  = px / mm;
+            const escAtual = c.escala;
+            const difPct   = (escNova - escAtual) / escAtual * 100;
+            // Sensibilidade: quanto 1 pixel de erro na marcação vale nesta
+            // medida. Medida curta (o kiso tem 450mm) amplifica o erro do
+            // dedo — serve bem para CONFERIR, mal para CALIBRAR. Medida longa
+            // dilui o erro. Isso precisa ficar na cara, senão o usuário troca
+            // uma escala boa por uma pior.
+            const pctPorPx = 100 / px;
+            const confiavel = pctPorPx <= 1.0;
+            const sens = '<span style="color:#95a5a6;">1px de erro aqui = '
+                       + pctPorPx.toFixed(1) + '% na escala'
+                       + (confiavel ? '' : ' — medida curta, melhor só conferir') + '</span>';
+            // quanto isso muda uma altura típica de calha (3600mm)
+            const difMm    = Math.round(3600 * (escNova / escAtual - 1));
+            const nome     = (qual === 'kiso') ? 'kiso' : 'medida livre';
+            if (Math.abs(difPct) <= CONF_TOLERANCIA_PCT) {
+                el.style.color = '#0e6655';
+                el.innerHTML = '✅ Confere — ' + nome + ' bate com a calibração ('
+                             + (difPct >= 0 ? '+' : '') + difPct.toFixed(1) + '%).<br>' + sens;
+            } else {
+                el.style.color = '#9c640c';
+                el.innerHTML = '⚠️ A escala do ' + nome + ' está <strong>'
+                    + (difPct >= 0 ? '+' : '') + difPct.toFixed(1) + '%</strong> da atual — '
+                    + 'numa calha de 3600 isso dá <strong>' + (difMm >= 0 ? '+' : '') + difMm
+                    + 'mm</strong> de diferença.<br>' + sens
+                    + '<br><button onclick="usarEscalaConferencia(\'' + qual + '\')" '
+                    + 'style="background:' + (confiavel ? '#e67e22' : '#bdc3c7')
+                    + ';color:#fff;border:none;border-radius:5px;'
+                    + 'padding:5px 9px;font-size:11px;font-weight:700;width:auto;margin-top:5px;">'
+                    + 'usar a escala do ' + nome + '</button>';
+            }
+            return escNova;
+        }
+        function atualizarConferencias() {
+            const painel = document.getElementById('painel-conferencias');
+            if (!painel) return;
+            const c = calibData[ladoAtual];
+            painel.style.display = (c && c.escala) ? 'block' : 'none';
+            if (!c || !c.escala) return;
+            _linhaConferencia('kiso',  'res-conf-kiso');
+            _linhaConferencia('livre', 'res-conf-livre');
+            // v5.09: alinhamento
+            const elg = document.getElementById('res-conf-gl');
+            if (elg) {
+                const r = retaDaFoto(c);
+                if (!c.pGLajuste) {
+                    elg.style.color = '#7f8c8d';
+                    elg.innerHTML = 'Olhe a reta do GL na foto. Se na outra ponta ela descolou '
+                                  + 'da linha do chão, toque lá onde a linha está de verdade.';
+                } else {
+                    const g = anguloDaFoto(c), m = margemAnguloFoto(c);
+                    const confiavel = m <= g / 2;      // margem menor que metade da leitura
+                    if (g < 0.1) {
+                        elg.style.color = '#0e6655';
+                        elg.innerHTML = '✅ A foto está alinhada (' + g.toFixed(2) + '°).';
+                    } else {
+                        // v5.10: grau não diz nada sozinho. O que decide é o
+                        // erro de ALTURA na ponta oposta da face: 1,5° numa
+                        // face de 9100 vira 238mm.
+                        const larg = c.medidaRef > 0 ? c.medidaRef : 9100;
+                        const erroMm = Math.round(larg * Math.tan(g * Math.PI / 180));
+                        elg.style.color = '#9c640c';
+                        elg.innerHTML = '⚠️ Foto <strong>' + g.toFixed(2) + '° ± ' + m.toFixed(2)
+                            + '°</strong> fora do nível — na outra ponta da face isso vira <strong>'
+                            + erroMm + 'mm</strong> de erro na altura'
+                            + (confiavel ? ' — leitura confiável, braço longo.'
+                                         : ' — margem grande: marque o ponto na ponta mais distante.')
+                            + '<br><button onclick="endireitarFoto()" style="background:#8e44ad;color:#fff;'
+                            + 'border:none;border-radius:5px;padding:5px 9px;font-size:11px;'
+                            + 'font-weight:700;width:auto;margin-top:5px;">🔄 endireitar a foto</button>';
+                    }
+                }
+            }
+        }
+        function usarEscalaConferencia(qual) {
+            const c = calibData[ladoAtual];
+            if (!c) return;
+            const cf = c[qual === 'kiso' ? 'confKiso' : 'confLivre'];
+            const mm = confMmDigitado(qual), px = confDistPx(cf);
+            if (!px || !mm) return;
+            c.escala = px / mm;
+            c.escalaDe = qual;          // de onde veio, para o aviso
+            atualizarConferencias();
+            const ve = document.getElementById('valor-escala');
+            if (ve) ve.textContent = (1 / c.escala).toFixed(1) + ' mm/px (pelo '
+                                   + (qual === 'kiso' ? 'kiso' : 'medida livre') + ')';
+            redrawCanvas(ladoAtual);
+        }
+
         // Confirmar distância P1→P2 e avançar para GL
         function confirmarCalib() {
             const medida = parseInt(document.getElementById('medidaReal').value);
@@ -6136,6 +6700,7 @@
                 pc1:null, pc2:null, pc3:null,
                 alturas:null, tipo2Incl:false,
                 escala:null, zoomAtCalib:zoomAtual,
+                confKiso:null, confLivre:null,          // v5.06
                 pinAtivo:null
             };
             // Também limpar dados antigos do sistema do cume (sincronia com altCumeData/posCumeData)
@@ -6172,21 +6737,28 @@
             const av = document.getElementById('aviso-inclinacao');
             if (av) av.style.display = (h1>0 && h2>0 && h1!==h2) ? 'block' : 'none';
         }
+        // v5.05: o cume vem dos pinos da calibração (calib.alturas/pc2), mas
+        // ficava copiado para altCumeData/posCumeData só quando o usuário
+        // apertava "Desenhar linhas" na tela. O PDF chama desenharLinhasNoCanvas
+        // direto, sem passar por ali — então tela e impressão podiam desenhar
+        // o mesmo lado com cumes diferentes. Agora os dois sincronizam.
+        function sincronizarCume(lado) {
+            const tem2 = tem2InclData[lado] === true;
+            const cal  = calibData[lado];
+            if (tem2 && cal && cal.alturas && cal.pc2) {
+                altCumeData[lado] = cal.alturas.cume;
+                posCumeData[lado] = Math.round(medirXmm(cal, cal.pc2));
+            } else if (!tem2) {
+                altCumeData[lado] = 0;
+                posCumeData[lado] = 0;
+            }
+        }
         function desenharLinhas() {
             alturaCalhaData[ladoAtual]  = parseInt(document.getElementById('alturaCalha').value)||0;
             alturaCalhaP2Data[ladoAtual]= parseInt(document.getElementById('alturaCalhaP2').value)||0;
             beiralLadoData[ladoAtual]   = parseInt(document.getElementById('beiralLadoAtual').value)||0;
-            // 2 inclinações: usa resposta da pergunta (tem2InclData) em vez do checkbox antigo
+            sincronizarCume(ladoAtual);
             var tem2 = tem2InclData[ladoAtual] === true;
-            // Sincronizar dados do sistema antigo (altCume/posCume) com os novos (calib.alturas/pc2)
-            if (tem2 && calibData[ladoAtual] && calibData[ladoAtual].alturas && calibData[ladoAtual].pc2) {
-                var _cal = calibData[ladoAtual];
-                altCumeData[ladoAtual] = _cal.alturas.cume;
-                posCumeData[ladoAtual] = Math.round(medirXmm(_cal, _cal.pc2));
-            } else if (!tem2) {
-                altCumeData[ladoAtual] = 0;
-                posCumeData[ladoAtual] = 0;
-            }
             const calib=calibData[ladoAtual];
             if (!calib||calib.estado!=='calibrado') { alert('Complete a calibração (P1, P2 e GL) primeiro!'); return; }
             const temDeg = temDegrauData[ladoAtual] === true;
@@ -6201,17 +6773,22 @@
         }
 
         function desenharLinhasNoCanvas(lado) {
+            sincronizarCume(lado);          // v5.05: tela e PDF com o mesmo cume
             const canvas = document.getElementById('fotoCanvas');
             const ctx    = canvas.getContext('2d');
             const img    = fotosData[lado];
             const calib  = calibData[lado];
             const res    = resultadosCalc[lado];
             const alturaCalha = alturaCalhaData[lado] || parseInt(document.getElementById('alturaCalha').value) || 0;
-            // Beiral para distribuição: usa beiralLadoData → campo UI → beiral do cálculo
+            // Beiral para distribuição: beiralLadoData → beiral do cálculo.
+            // v5.05: tirei a leitura do campo da tela daqui. O campo mostra o
+            // beiral da face que ESTÁ aberta, e o PDF desenha as 4 faces em
+            // sequência — então o beiral de uma face vazava para as outras na
+            // impressão. O campo já grava em beiralLadoData a cada tecla
+            // (aplicarBeiralLado), então ler dele aqui era redundante.
             const beiralLado  = (beiralLadoData[lado] !== undefined && beiralLadoData[lado] > 0)
                 ? beiralLadoData[lado]
-                : (parseInt(document.getElementById('beiralLadoAtual').value) || 0)
-                || (beiraisCalc && beiraisCalc[lado] ? beiraisCalc[lado] : 0);
+                : (beiraisCalc && beiraisCalc[lado] ? beiraisCalc[lado] : 0);
             if (!img || !calib || !calib.escala || !calib.p3 || !res || res.spans.length === 0) return;
 
             // ── Escala e coordenadas base ─────────────────────────────────
@@ -6373,12 +6950,14 @@
             // ext1 = lado esquerdo (T1), ext2 = lado direito (T2)
             const ext1mm = res.ext1 || 0;
             const ext2mm = res.ext2 || 0;
+            // v5.04: plataformas que ficam apoiadas na extensão (vão para a
+            // contagem de peças junto com as fileiras).
+            const _capExtPlats = [];
             if (ext1mm > 0 || ext2mm > 0) {
                 // y da 1ª linha horizontal — usa a mesma lógica de yDeLinha
                 // Como yDeLinha/parteDaCalha não estão disponíveis aqui (são locais),
                 // recalculamos inline:
-                const _beiralRefExt = beiralLadoData[lado] !== undefined
-                    ? beiralLadoData[lado] : (parseInt(document.getElementById('beiralLadoAtual').value)||0);
+                const _beiralRefExt = beiralLado;   // v5.05: mesma fonte do resto
                 const _yCalhaP1ext = yCalhaEmX(xPrim);
                 const _yCalhaP2ext = yCalhaEmX(xUlt);
                 const _yCalhaMidExt = (_yCalhaP1ext + _yCalhaP2ext) / 2;
@@ -6391,24 +6970,52 @@
                 // até a calha e extensão a partir de 2700 → a linha vermelha
                 // vai de 2700 até o guarda-corpo (7200 = calha + 900).
                 // Sem altura digitada, continua como era: da 1ª fileira pra cima.
-                function _desenharExt(xExt, mm, alturaMm, xDaColuna) {
-                    const yIni = (alturaMm > 0) ? (oy - alturaMm * escZ) : yPrimeiraH;
+                // v5.04: sem altura digitada, a altura vem da REGRA (ver
+                // regraExtensao): 1 andar → 2700 sem plataforma; 2 ou mais →
+                // 1800 com plataforma apoiada. A contagem de andares sai da
+                // altura da calha naquela coluna.
+                function _desenharExt(xExt, mm, alturaMm, xDaColuna, modo) {
+                    const altCalhaCol = (oy - yCalhaEmX(xDaColuna)) / escZ;
+                    const regra = regraExtensao(altCalhaCol);
+                    const hMm = (alturaMm > 0) ? alturaMm : regra.alturaMm;
+                    // modo: 'plat' força plataforma, 'calha' tira, '' segue a regra
+                    const apoia = (modo === 'plat') ? true
+                                : (modo === 'calha') ? false
+                                : regra.apoiaPlataforma;
+                    const yIni = oy - hMm * escZ;
                     const yFim = yGCdaColuna(xDaColuna);     // termina no guarda-corpo
                     ctx.strokeStyle = '#e74c3c'; ctx.lineWidth = 1.5;
+                    ctx.setLineDash([]);
                     ctx.beginPath(); ctx.moveTo(xExt, yIni); ctx.lineTo(xExt, yFim); ctx.stroke();
                     // traço horizontal marcando onde ela começa
-                    if (alturaMm > 0) {
+                    ctx.beginPath();
+                    ctx.moveTo(xDaColuna, yIni); ctx.lineTo(xExt, yIni); ctx.stroke();
+                    // plataforma apoiada na extensão (2 andares ou mais)
+                    if (apoia) {
+                        // mesma plataforma da face (platLado só nasce depois daqui)
+                        const _platExt = (res.tDaFace > 0 && typeof getPlatform === 'function')
+                            ? getPlatform(res.tDaFace).plat
+                            : (res.platFace || res.plat || 'S');
+                        const pecas = pecasDaPlataforma(_platExt, mm);
+                        ctx.save();
+                        ctx.strokeStyle = '#27ae60'; ctx.lineWidth = 3.5;
                         ctx.beginPath();
-                        ctx.moveTo(xDaColuna, yIni); ctx.lineTo(xExt, yIni); ctx.stroke();
+                        ctx.moveTo(Math.min(xExt, xDaColuna), yIni);
+                        ctx.lineTo(Math.max(xExt, xDaColuna), yIni);
+                        ctx.stroke();
+                        ctx.restore();
+                        _capExtPlats.push({ xMm: Math.round((xDaColuna - xPrim) / escZ),
+                                            extMm: mm, alturaMm: Math.round(hMm),
+                                            pecas: pecas });
                     }
                     ctx.save();
                     ctx.font = 'bold 9px Arial'; ctx.fillStyle = '#e67e22';
                     ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-                    ctx.fillText('+' + mm + (alturaMm > 0 ? (' ↑' + alturaMm) : ''), xExt, yIni - 2);
+                    ctx.fillText('+' + mm + ' ↑' + hMm + (apoia ? ' ▬' : ''), xExt, yIni - 2);
                     ctx.restore();
                 }
-                if (ext1mm > 0) _desenharExt(xPrim - ext1mm * escZ, ext1mm, res.ext1h || 0, xPrim);
-                if (ext2mm > 0) _desenharExt(xUlt  + ext2mm * escZ, ext2mm, res.ext2h || 0, xUlt);
+                if (ext1mm > 0) _desenharExt(xPrim - ext1mm * escZ, ext1mm, res.ext1h || 0, xPrim, res.ext1modo || '');
+                if (ext2mm > 0) _desenharExt(xUlt  + ext2mm * escZ, ext2mm, res.ext2h || 0, xUlt,  res.ext2modo || '');
             }
 
             // ── Plataforma deste lado — usa res.plat ou tFace se disponível ──
@@ -6635,8 +7242,23 @@
             const degrausEmpena = [];   // {yL, xIni, xFim} (H>1800, parte central)
             {
               zonas.forEach(function(z) {
-                // reforço só vale quando a zona distribui a partir da calha
-                if (!z.daCalha && !temDegrau) return;
+                // v5.05: o reforço da empena vale SEMPRE que existe triângulo
+                // de telhado, não só quando a zona distribui a partir da calha.
+                //
+                // Antes havia aqui uma saída antecipada quando a zona NÃO
+                // distribuía a partir da calha e não havia degrau. Numa face
+                // com 2 inclinações e beiral pequeno (as fileiras saem do GL),
+                // o limite das fileiras é a CALHA — que é a parte BAIXA do
+                // telhado. Então a face parava no 1º andar e o meio, que sobe
+                // até o cume, ficava sem a plataforma do 2º andar, mesmo
+                // precisando. Era o que aparecia na impressão (que ainda tinha
+                // o beiral da calha guardado) e não aparecia na tela.
+                //
+                // O motivo original da trava — duas plataformas quase coladas
+                // no mesmo vão quando as fileiras não casam com a calha — já
+                // está resolvido pelo teste de folga (>= 1350) logo abaixo.
+                // (sem trava aqui: quem decide é o H < 50 logo abaixo, que já
+                //  descarta telhado reto ou de uma inclinação só)
                 // cume DESTA zona = ponto mais alto do telhado no trecho dela
                 let altCumeZ = 0;
                 const passoZ = Math.max(2, (z.xFim - z.xIni) / 60);
@@ -7397,7 +8019,8 @@
                 tDaFace: (res.tDaFace != null && res.tDaFace > 0) ? res.tDaFace : T1,
                 plat: platLado.plat,
                 fileiras: _capFileiras.slice().sort(function(a, b){ return a.alturaMm - b.alturaMm; }),
-                colunas: _capColunas.slice()
+                colunas: _capColunas.slice(),
+                extPlats: _capExtPlats.slice()        // v5.04
             };
         } // fim desenharLinhasNoCanvas
 
@@ -7706,6 +8329,32 @@
         //   W              → 600
         //   WS             → 600 + um tesuri interno de 200 para completar
         //   WW             → 900
+        // ── v5.04: REGRA DA EXTENSÃO (modo normal, automática) ─────────────
+        // O programa já sabe se precisa extensão (terreno afunila e o beiral
+        // passa do firme). Falta saber ONDE ela começa, e a regra é a altura
+        // do andaime:
+        //
+        //   1 andar de ashiba  → começa a 2700 do GL, SEM plataforma apoiada
+        //                        nela (é só para desviar a calha; mais baixo
+        //                        que isso atrapalha cerca de limite e a
+        //                        passagem no chão apertado)
+        //   2 andares ou mais  → começa a 1800 do GL, COM plataforma apoiada
+        //
+        // Quantos andares: a plataforma de cada andar fica a 1800, 3600,
+        // 5400... e cada uma alcança 1800 acima dela. Então uma calha a 3600
+        // se resolve com 1 andar; 5400 pede 2; 6300 e 7200 pedem 3.
+        const ALT_EXT_1_ANDAR   = 2700;
+        const ALT_EXT_2_ANDARES = 1800;
+        function nAndaresPelaCalha(altCalhaMm) {
+            if (!(altCalhaMm > 0)) return 1;
+            return Math.max(1, Math.ceil(altCalhaMm / 1800) - 1);
+        }
+        function regraExtensao(altCalhaMm) {
+            const n = nAndaresPelaCalha(altCalhaMm);
+            return (n >= 2)
+                ? { nAndares: n, alturaMm: ALT_EXT_2_ANDARES, apoiaPlataforma: true }
+                : { nAndares: n, alturaMm: ALT_EXT_1_ANDAR,   apoiaPlataforma: false };
+        }
         function tesurisDaLargura(plat) {
             const p = String(plat || '');
             if (p === 'WW') return [900];
@@ -7977,6 +8626,7 @@
             let semDesenho = [];
             let platEsquinaPoupadas = 0;   // plataformas economizadas pela sobreposição
             let tesuriApoioWW = 0;         // tesuris extras que seguram o WW na esquina
+            let platExtApoiadas = 0;       // plataformas apoiadas nas extensões
             function tesuriInt_add(lista, qtd) {
                 lista.forEach(function(mm){ tesuriInt[mm] = (tesuriInt[mm] || 0) + qtd; });
             }
@@ -8197,6 +8847,16 @@
                         });
                     });
                 });
+                // v5.04: plataforma apoiada na extensão (2 andares ou mais).
+                // Vem marcada no desenho, então aqui é só somar a peça.
+                (dados.extPlats || []).forEach(function(ep) {
+                    (ep.pecas || []).forEach(function(pc) {
+                        const ch = pc[0] + ' ' + pc[1];
+                        plataformas[ch] = (plataformas[ch] || 0) + 1;
+                        platsF += 1; platExtApoiadas += 1;
+                    });
+                });
+
                 // Pé interno: peça VERTICAL, contada 1x por posição.
                 pesF = pesMm.length;
                 pesInt += pesF; buraketos += burF;
@@ -8316,6 +8976,8 @@
                  +  'Tesuri por vão = 1 negarami + ' + TESURI_POR_PLATAFORMA + ' por plataforma + '
                  +  TESURI_GUARDA_CORPO + ' guarda-corpo.<br>'
                  +  'Tesuri do pé interno = 1 por andar + 1 negarami (1 peça só, mesmo no WS).<br>'
+                 +  (platExtApoiadas ? ('Inclui <strong>' + platExtApoiadas + '</strong> plataforma apoiada em extensão '
+                     + '(2 andares ou mais: extensão a 1800 do GL com plataforma; 1 andar só: a 2700 e sem plataforma).<br>') : '')
                  +  (tesuriApoioWW ? ('Inclui <strong>' + tesuriApoioWW + '</strong> tesuri de apoio do WW na esquina '
                      + '(medida do vão vizinho; se for menor que 900, entra também o vão seguinte).<br>') : '')
                  +  '<button onclick="alternarTesuriPorPlat()" style="background:#f39c12;color:#fff;border:none;border-radius:5px;padding:5px 9px;font-size:11px;font-weight:700;width:auto;margin:4px 4px 0 0;">'
