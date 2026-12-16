@@ -505,7 +505,7 @@
 
     <div class="container">
         <h1>🏗️ Calculador de Andaimes</h1>
-        <div class="version" style="background:#27ae60; color:white; padding:4px 8px; border-radius:4px; display:inline-block; font-weight:bold;">v5.09 - Inclinação da foto pela linha do GL (um toque, braço longo)</div>
+        <div class="version" style="background:#27ae60; color:white; padding:4px 8px; border-radius:4px; display:inline-block; font-weight:bold;">v5.18 - Honashi começa onde o buraketo acaba (600); 1500 = 900+600</div>
 
         <div class="step" id="stepIndicator">Passo 1: Upload da Planta</div>
 
@@ -1577,6 +1577,108 @@
     </div>
 
     <script>
+        // ══ v5.11: PREPARO PARA O JAPONÊS ═══════════════════════════════════
+        // Hoje isto não faz NADA: com IDIOMA='pt' tudo passa reto. Está aqui
+        // para a dívida parar de crescer — texto novo já nasce preparado, em
+        // vez de virar mais um ponto para caçar no dia da tradução.
+        //
+        // A chave é o PRÓPRIO texto em português. Não há nome de chave para
+        // inventar nem segunda lista para manter em sincronia: escreve-se
+        //     T('Marque o GL primeiro.')
+        // e no dia do japonês basta preencher a tabela com essa frase.
+        //
+        // O texto que já está escrito direto no HTML não precisa ser mexido:
+        // traduzirDOM() varre a tela e troca pela tabela, usando a mesma
+        // chave. Ou seja, a maior parte do trabalho antigo se resolve sozinha.
+        var IDIOMA = 'pt';
+        var TEXTOS = {
+            // 日本語 — amostra, só para provar que o mecanismo funciona.
+            // Os termos de obra (tesuri, jak, kiso, buraketo, negarami,
+            // ashira) são os que VOCÊ usa no serviço: quem escreve são vocês,
+            // não eu. Confira tudo antes de valer.
+            ja: {
+                'Calculador de Andaimes': '足場計算',
+                'Trocar foto': '写真を変更',
+                'Calcular': '計算',
+                'Voltar': '戻る',
+                'Limpar': 'クリア',
+                'mm': 'mm'
+            }
+        };
+        function T(txt) {
+            if (IDIOMA === 'pt' || txt == null) return txt;
+            var tab = TEXTOS[IDIOMA];
+            if (!tab) return txt;
+            var k = String(txt).trim();
+            return (tab[k] !== undefined) ? tab[k] : txt;
+        }
+        // Muitos botões vêm com emoji ou seta grudados no texto ("🔄 Trocar
+        // foto", "✓ Confirmar P2"). A tabela não deve precisar repetir esses
+        // enfeites, senão quem traduz erra por detalhe bobo: aqui o enfeite é
+        // separado, o miolo é traduzido e o enfeite volta no lugar.
+        function _traduzirTrecho(k) {
+            var direto = T(k);
+            if (direto !== k) return direto;
+            var m = k.match(/^([^0-9A-Za-zÀ-ÿ]*)([\s\S]*?)([^0-9A-Za-zÀ-ÿ]*)$/);
+            if (!m || !m[2]) return k;
+            var meio = T(m[2]);
+            return (meio !== m[2]) ? (m[1] + meio + m[3]) : k;
+        }
+        // Varre a tela e troca o texto estático. Não entra em script/style e
+        // não mexe no valor digitado pelo usuário. Guarda o original em cada
+        // nó, senão não haveria como voltar para o português depois.
+        function traduzirDOM(raiz) {
+            raiz = raiz || document.body;
+            var it = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+                acceptNode: function(n) {
+                    var p = n.parentNode;
+                    if (!p) return NodeFilter.FILTER_REJECT;
+                    var tag = p.nodeName;
+                    if (tag === 'SCRIPT' || tag === 'STYLE') return NodeFilter.FILTER_REJECT;
+                    return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+                }
+            });
+            var n, alvos = [];
+            while ((n = it.nextNode())) alvos.push(n);
+            alvos.forEach(function(no) {
+                if (no.__pt === undefined) no.__pt = no.nodeValue;   // original
+                var bruto = no.__pt, k = bruto.trim();
+                var novo = _traduzirTrecho(k);
+                no.nodeValue = (novo !== k) ? bruto.replace(k, novo) : bruto;
+            });
+            ['placeholder', 'title'].forEach(function(attr) {
+                raiz.querySelectorAll('[' + attr + ']').forEach(function(el) {
+                    var chave = '__pt_' + attr;
+                    if (el[chave] === undefined) el[chave] = el.getAttribute(attr);
+                    var v = el[chave], novo = _traduzirTrecho(v);
+                    el.setAttribute(attr, novo !== v ? novo : v);
+                });
+            });
+        }
+        function trocarIdioma(id) {
+            IDIOMA = id;
+            traduzirDOM(document.body);
+            try { redrawCanvas(ladoAtual); } catch (e) {}
+        }
+        // Ferramenta de quem for traduzir: lista no console tudo que a tela
+        // mostra hoje e ainda não está na tabela. Assim ninguém precisa
+        // garimpar o arquivo à mão.
+        function listarTextosParaTraduzir(idioma) {
+            var tab = TEXTOS[idioma || 'ja'] || {}, vistos = {}, falta = [];
+            var it = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            var n;
+            while ((n = it.nextNode())) {
+                var tag = n.parentNode && n.parentNode.nodeName;
+                if (tag === 'SCRIPT' || tag === 'STYLE') continue;
+                var k = (n.nodeValue || '').trim();
+                if (!k || vistos[k] || tab[k] !== undefined) continue;
+                if (!/[A-Za-zÀ-ÿ]/.test(k)) continue;       // só número/símbolo: deixa
+                vistos[k] = 1; falta.push(k);
+            }
+            console.log(JSON.stringify(falta, null, 2));
+            return falta;
+        }
+
         let img = null;
         let pontoAtual = 0;
         let ladoPorta = 'sul'; // padrão
@@ -3349,14 +3451,19 @@
         //
         // Ex.: norte WW com 5x1800; leste 4x1800+900 → o 900 vai para a ponta
         // do leste que encosta no norte.
+        // v5.13: plataforma FUNDA — a que atravessa a esquina e precisa de
+        // apoio do outro lado. Era só o WW (900); agora o WWS (1200) também.
+        function platFunda(plat) {
+            return alcanceDaPlataforma(plat) >= 900;   // v5.14
+        }
         function atrair900ParaEsquinaWW(spans, platT1, platT2) {
             var s = (spans || []).slice();
             if (s.length < 2) return s;
-            function puxar(destino, travado) {
-                if (s[destino] === 900) return true;
+            function puxar(destino, alvoMm, travado) {
+                if (s[destino] === alvoMm) return true;
                 for (var i = 0; i < s.length; i++) {
                     if (i === destino || i === travado) continue;
-                    if (s[i] === 900) {
+                    if (s[i] === alvoMm) {
                         var a = s[destino]; s[destino] = s[i]; s[i] = a;
                         return true;
                     }
@@ -3364,8 +3471,8 @@
                 return false;
             }
             var t0 = -1;
-            if (String(platT1) === 'WW' && puxar(0, -1)) t0 = 0;
-            if (String(platT2) === 'WW') puxar(s.length - 1, t0);
+            if (platFunda(platT1) && puxar(0, tesuriDaFace(platT1), -1)) t0 = 0;
+            if (platFunda(platT2)) puxar(s.length - 1, tesuriDaFace(platT2), t0);
             return s;
         }
         // As duas regras de esquina, na ordem: primeiro tira o 400 que não
@@ -4178,12 +4285,135 @@
         }
 
 
+        // v5.13: a faixa do WW ia de 1100 ao infinito, e isso não existe na
+        // obra. O WW tem tesuri de 900 e 800mm de piso — medidas FIXAS. Então,
+        // quanto mais longe a coluna fica da parede, maior o buraco que sobra
+        // entre a parede e a tábua: em T=1500 sobravam 600mm de vão aberto.
+        // Acima de 1250 entra o WWS (ou WSW), que é tesuri de 1200 com piso
+        // W+W+S = 1050mm, e vale até 1550.
+        // ══ v5.14: as faixas deixam de ser chumbadas ════════════════════════
+        // A tabela antiga era uma lista de números escritos à mão, e por isso
+        // tinha faixa sem fim (o WW ia até o infinito) e buraco de 119mm.
+        // Elas na verdade saem de duas coisas que o usuário explicou:
+        //
+        //   1) o alcance do tesuri: 400, 600, 900, 1200 — e qualquer um deles
+        //      pode levar o PROLONGADOR de 200 para alcançar o que os outros
+        //      não cobrem (é o mesmo 200 que já aparecia no WS = 600+200)
+        //   2) a folga entre a parede e o pé interno fica entre 170 e 350
+        //
+        //   T = alcance + folga   →   faixa de cada alcance = [alc+170, alc+350]
+        //
+        // Com isso a tabela se deduz sozinha, e alcance novo entra só
+        // acrescentando a base na lista.
+        const TESURI_BASES = [400, 600, 900, 1200, 1800];   // v5.17: entrou o 1800
+        const TESURI_EXT   = 200;
+        const FOLGA_MIN    = 170;
+        const FOLGA_MAX    = 350;
+        // Nome de obra de cada alcance. Os dois marcados são PROVISÓRIOS — o
+        // usuário ainda não disse como se chamam.
+        const NOME_ALCANCE = {
+            400:'S', 600:'W', 800:'WS', 900:'WW',
+            1100:'WSW',          // 900+200 — provisório
+            1200:'WWS',
+            1400:'WWW',          // 1200+200 — provisório
+            1500:'WWWS',         // v5.18: 900+600 — provisório
+            1800:'WWWW',         // v5.17 — provisório
+            2000:'WWWWS'         // 1800+200 — provisório
+        };
+        // v5.15: o 400 NÃO leva prolongador — é a única exceção. Medida
+        // pequena assim se resolve com buraketo, não com pé interno esticado.
+        const TESURI_SEM_EXT = [400];
+        // v5.18: alcances que não são "base (+200)" e sim duas bases emendadas.
+        // O 1500 existe como peça, mas nem toda empresa tem — na prática se
+        // resolve com 900+600 (3 pés: coluna, pé a 900, pé a 1500) ou com
+        // 900 + buraketo de 600, que dá a mesma medida.
+        const TESURI_COMBOS = [
+            { alc:1500, partes:[900, 600], pes:3 }
+        ];
+        function alcancesTesuri() {
+            const m = {};
+            // as bases primeiro, para que uma base nunca seja registrada como
+            // "outra base + 200" (400+200 e a base 600 dão o mesmo número)
+            TESURI_BASES.forEach(function(b) {
+                m[b] = { alc:b, base:b, ext:0 };
+            });
+            TESURI_BASES.forEach(function(b) {
+                if (TESURI_SEM_EXT.indexOf(b) >= 0) return;
+                const e = b + TESURI_EXT;
+                if (m[e] === undefined) m[e] = { alc:e, base:b, ext:TESURI_EXT };
+            });
+            TESURI_COMBOS.forEach(function(c) {
+                if (m[c.alc] === undefined)
+                    m[c.alc] = { alc:c.alc, base:c.partes[0], ext:0, partes:c.partes, pes:c.pes };
+            });
+            return Object.keys(m).map(function(k){ return m[k]; })
+                   .sort(function(a,b){ return a.alc - b.alc; });
+        }
+        // Piso que cabe num alcance: o máximo de W (400) deixando ao menos
+        // 50mm de sobra, mais uma S (250) se ainda couber. Essa regra
+        // reproduz exatamente os cinco casos que o usuário já tinha dado:
+        // 400→S, 600→W, 800→W+S, 900→W+W, 1200→W+W+S.
+        function pisoDoAlcance(alc) {
+            const teto = alc - 50, pecas = [];
+            let soma = 0;
+            while (soma + 400 <= teto) { pecas.push('W'); soma += 400; }
+            if (soma + 250 <= teto) { pecas.push('S'); soma += 250; }
+            return pecas;
+        }
+        function alcanceDaPlataforma(plat) {
+            const p = String(plat || '');
+            const chaves = Object.keys(NOME_ALCANCE);
+            for (let i = 0; i < chaves.length; i++) {
+                if (NOME_ALCANCE[chaves[i]] === p) return Number(chaves[i]);
+            }
+            return 0;
+        }
         function getPlatform(T) {
-            if (T >= 1100) return { plat:'WW',   cor:'#8e44ad', aviso:'ℹ️ WW: dupla plataforma W (terreno muito largo)' };
-            if (T >= 970)  return { plat:'WS',   cor:'#8e44ad', aviso:'ℹ️ WS: precisa peça 200mm interna na plataforma S' };
-            if (T >= 921)  return { plat:'W⚠️',  cor:'#e67e22', aviso:'⚠️ Zona 921–960mm — perto do limite máximo de W' };
-            if (T >= 780)  return { plat:'W',    cor:'#27ae60', aviso:'' };
-            if (T >= 580)  return { plat:'S',    cor:'#3498db', aviso:'' };
+            const lista = alcancesTesuri();
+            // o maior alcance cuja folga ainda não passa do máximo
+            let esc = null;
+            for (let i = 0; i < lista.length; i++) {
+                const f = T - lista[i].alc;
+                if (f >= FOLGA_MIN && f <= FOLGA_MAX) esc = lista[i];
+            }
+            if (esc) {
+                const nome = NOME_ALCANCE[esc.alc] || ('T' + esc.alc);
+                const comp = esc.partes ? esc.partes.join('+')
+                           : esc.ext ? (esc.base + '+' + esc.ext) : String(esc.base);
+                // v5.18: acima do que o buraketo segura já é honashi — isso
+                // precisa estar escrito, não só implícito na contagem.
+                const hon = esc.alc > ALC_MAX_BURAKETO;
+                return { plat:nome, cor:(hon ? '#8e44ad' : '#27ae60'),
+                         aviso:'ℹ️ ' + nome + ': tesuri ' + comp
+                             + ' (folga de ' + (T - esc.alc) + 'mm até a parede)'
+                             + (hon ? ' — <strong>honashi (本足場)</strong>: sem buraketo, pé interno em toda coluna'
+                                    + (esc.pes ? ', ' + esc.pes + ' fileiras de pé' : '')
+                                 : '') };
+            }
+            const maior = lista[lista.length - 1];
+            if (T > maior.alc + FOLGA_MAX) {
+                return { plat:NOME_ALCANCE[maior.alc] || 'WWW', cor:'#c0392b',
+                         aviso:'⚠️ T de ' + T + 'mm passa do maior tesuri (' + maior.alc
+                             + '+' + FOLGA_MAX + '). Confirmar se ainda é andaime de uma fileira ou se já é honashi (本足場)' };
+            }
+            if (T >= 570) {
+                // caiu num dos vãos de 19mm entre faixas: a coluna é ESCOLHIDA,
+                // então basta aproximar para a faixa boa mais perto
+                let perto = lista[0], melhor = Infinity;
+                lista.forEach(function(a){
+                    const d = Math.min(Math.abs(T - (a.alc + FOLGA_MIN)), Math.abs(T - (a.alc + FOLGA_MAX)));
+                    if (d < melhor) { melhor = d; perto = a; }
+                });
+                // v5.15: não manda mudar a medida — só diz que a folga ficou
+                // um pouco fora do normal, e o montador decide.
+                const folga = T - perto.alc;
+                return { plat:NOME_ALCANCE[perto.alc] || 'W', cor:'#e67e22',
+                         aviso:'ℹ️ Folga de ' + folga + 'mm até a parede — um pouco '
+                             + (folga > FOLGA_MAX ? 'mais longe' : 'mais perto')
+                             + ' que o normal (' + FOLGA_MIN + ' a ' + FOLGA_MAX + 'mm)' };
+            }
+            // Abaixo de 570 é buraketo, não pé interno — a regra da folga não
+            // se aplica e estas faixas seguem como estavam.
             if (T >= 550)  return { plat:'Sb',   cor:'#3498db', aviso:'' };
             if (T >= 450)  return { plat:'M',    cor:'#f39c12', aviso:'' };
             if (T >= 250)  return { plat:'C',    cor:'#e74c3c', aviso:'' };
@@ -4233,8 +4463,39 @@
             // Cap em 920mm (W máximo) quando não há beiral grande que justifique WS/WW
             const wCapR1 = beiral1 > 780 ? 9999 : 920;
             const wCapR2 = beiral2 > 780 ? 9999 : 920;
-            const T1_maxFinal = Math.min(t1UsaExt ? T1_maxExt : T1_max, wCapR1);
-            const T2_maxFinal = Math.min(t2UsaExt ? T2_maxExt : T2_max, wCapR2);
+            // v5.16: o T não pode passar do que o maior tesuri alcança mais a
+            // folga máxima. Antes isso não era checado aqui: com beiral de
+            // 1800 o programa escolhia T=2420 sem dizer nada, deixando mais de
+            // 1000mm de vão aberto entre a parede e a tábua. O aviso até
+            // existia no getPlatform, mas quem escolhe o T nunca o consultava.
+            const ALC_MAX = Math.max.apply(null, alcancesTesuri().map(function(a){ return a.alc; }));
+            const T_REGRA_MAX = ALC_MAX + FOLGA_MAX;
+            const T1_maxFinal = Math.min(t1UsaExt ? T1_maxExt : T1_max, wCapR1, T_REGRA_MAX);
+            const T2_maxFinal = Math.min(t2UsaExt ? T2_maxExt : T2_max, wCapR2, T_REGRA_MAX);
+            [[label1, beiral1, T1_minFinal], [label2, beiral2, T2_minFinal]].forEach(function(c) {
+                if (c[2] > T_REGRA_MAX) {
+                    avisos.push('❌ ' + c[0] + ': o beiral de ' + c[1] + 'mm exige coluna a '
+                        + Math.round(c[2]) + 'mm da parede, mas o maior tesuri alcança '
+                        + ALC_MAX + 'mm (+' + FOLGA_MAX + ' de folga = ' + T_REGRA_MAX + 'mm). '
+                        + 'Não fecha em uma fileira — aqui é honashi (本足場).');
+                }
+            });
+            // v5.12: o teto de 920 era MUDO. Com beiral pequeno o programa
+            // nunca passava de W, mesmo com terreno de sobra, e de fora
+            // parecia que ele "não fazia medida maior que 1100". Agora ele diz
+            // que travou e por quê — a razão é economia (plataforma larga sem
+            // beiral que justifique é peça a mais), não impossibilidade.
+            [[1, label1, beiral1, wCapR1, t1UsaExt ? T1_maxExt : T1_max],
+             [2, label2, beiral2, wCapR2, t2UsaExt ? T2_maxExt : T2_max]
+            ].forEach(function(c) {
+                const lbl = c[1], bei = c[2], cap = c[3], semCap = c[4];
+                if (cap === 920 && semCap > 920) {
+                    avisos.push('ℹ️ ' + lbl + ': cabia T de ' + Math.round(semCap)
+                        + 'mm, mas ficou em 920mm (W). O beiral é ' + (bei || 0)
+                        + 'mm — abaixo de 780mm não compensa plataforma mais larga.'
+                        + ' Para WS/WW, informe o beiral real.');
+                }
+            });
             if (T1_maxFinal < T1_minFinal) avisos.push(`❌ ${label1}: terreno ${t1_terreno}mm insuficiente mesmo com extensão 200mm`);
             if (T2_maxFinal < T2_minFinal) avisos.push(`❌ ${label2}: terreno ${t2_terreno}mm insuficiente mesmo com extensão 200mm`);
             if (T1_maxFinal < T1_minFinal || T2_maxFinal < T2_minFinal)
@@ -4932,7 +5193,14 @@
         // Renderização em alta resolução (retina/HiDPI)
         const CANVAS_DPR = Math.min(3, Math.round(window.devicePixelRatio || 1));
         // Função global para derivar plataforma (usada no canvas de foto)
+        // v5.13: antes esta tabela era uma CÓPIA da de getPlatform, e as duas
+        // podiam desencontrar a cada faixa nova. Agora ela deriva da original;
+        // a única diferença de sempre (não marcar o ⚠️ do 921) fica explícita.
         function getPlatformInfo(T) {
+            const g = getPlatform(T);
+            return { plat: g.plat === 'W⚠️' ? 'W' : g.plat, cor: g.cor };
+        }
+        function _getPlatformInfoAntigo(T) {
             if (T >= 1100) return { plat:'WW', cor:'#8e44ad' };
             if (T >= 970)  return { plat:'WS', cor:'#8e44ad' };
             if (T >= 921)  return { plat:'W',  cor:'#e67e22' };
@@ -8356,9 +8624,15 @@
                 : { nAndares: n, alturaMm: ALT_EXT_1_ANDAR,   apoiaPlataforma: false };
         }
         function tesurisDaLargura(plat) {
+            // v5.14: sai do alcance, não de nome chumbado. O 200 aparece como
+            // peça própria quando o alcance usa o prolongador.
             const p = String(plat || '');
-            if (p === 'WW') return [900];
-            if (p === 'WS') return [600, 200];
+            const alc = alcanceDaPlataforma(p);
+            if (alc) {
+                const base = (alc % TESURI_EXT === 0 && TESURI_BASES.indexOf(alc) < 0)
+                             ? alc - TESURI_EXT : alc;
+                return (TESURI_BASES.indexOf(alc) >= 0) ? [alc] : [alc - TESURI_EXT, TESURI_EXT];
+            }
             if (p.charAt(0) === 'W') return [600];
             return [400];
         }
@@ -8383,7 +8657,14 @@
             // Num vão de 400 o que encaixa é uma S (ela é feita para tesuri de
             // 400), com 900 de comprimento. Uma peça só, atravessada, em vez de
             // duas deitadas no sentido da face.
-            if (p === 'WW' && spanMm <= 400) return [['S', 900]];
+            // v5.14: as tábuas saem do alcance do tesuri (ver pisoDoAlcance)
+            const _alc = alcanceDaPlataforma(p);
+            if (_alc >= 900) {
+                // vão curto numa face larga: a plataforma GIRA — o alcance
+                // vira comprimento e o vão vira largura (v4.96)
+                if (spanMm <= 400) return [['S', _alc]];
+                return pisoDoAlcance(_alc).map(function(t){ return [t, spanMm]; });
+            }
             if (spanMm === 400 && p.charAt(0) === 'W') return [['S', 400], ['S', 400]];
             if (p === 'WW') return [['W', spanMm], ['W', spanMm]];
             if (p === 'WS') return [['W', spanMm], ['S', spanMm]];
@@ -8409,9 +8690,17 @@
         // v5.03: nas larguras grandes (WS, WW, WWS) não existe buraketo — a
         // plataforma é larga demais para ficar pendurada só na coluna de fora.
         // Ali o pé interno vai em TODA coluna, não a cada 3600.
+        const ALC_MAX_BURAKETO = 600;   // v5.18: o maior buraketo que existe
         function semBuraketo(plat) {
-            const p = String(plat || '');
-            return (p === 'WS' || p === 'WW' || p === 'WWS');
+            return alcanceDaPlataforma(plat) > ALC_MAX_BURAKETO;
+        }
+        // v5.18: correção do usuário — passando do que o buraketo segura, a
+        // plataforma precisa de pé interno em TODA coluna, e isso já é
+        // honashi (本足場), não andaime de uma fileira com plataforma larga.
+        // Vale tanto para o 900 quanto para o 600+200: não existe buraketo de
+        // 900 nem de 800.
+        function ehHonashi(plat) {
+            return alcanceDaPlataforma(plat) > ALC_MAX_BURAKETO;
         }
         function calcPesInternos(spans) {
             const pos = [0];
@@ -8671,7 +8960,9 @@
             function cobertoNaEsquina(spanMm, platVizinha) {
                 if (!(spanMm > 0)) return false;
                 const t = tesuriDaFace(platVizinha);
-                if (String(platVizinha) === 'WW') return spanMm <= t;
+                // v5.13: vale para toda plataforma FUNDA (WW 900, WWS 1200) —
+                // ela entra esquina adentro e passa por cima do vão da ponta.
+                if (platFunda(platVizinha)) return spanMm <= t;
                 return spanMm === t;
             }
             // Decide esquina por esquina qual das duas pontas fica coberta.
@@ -8692,17 +8983,20 @@
             //   vão de 1800 → um tesuri de 1800
             //   vão < 900   → esse sozinho não alcança os 900 onde os 2W
             //                 assentam: entra também o tesuri do vão seguinte
-            const TESURI_WW = 900;
+            const TESURI_WW = 900;   // v5.13: só o padrão; cada face usa o seu
             const _apoioWW = {};
-            function apoioEsquinaWW(spansViz, pelaPonta) {
+            // v5.13: a profundidade vem da face funda (900 no WW, 1200 no
+            // WWS), não mais de uma constante fixa.
+            function apoioEsquinaWW(spansViz, pelaPonta, profMm) {
                 const lista = [];
                 if (!spansViz || !spansViz.length) return lista;
+                const prof = profMm || TESURI_WW;
                 const i0 = pelaPonta ? spansViz.length - 1 : 0;
                 const i1 = pelaPonta ? spansViz.length - 2 : 1;
                 const s0 = spansViz[i0];
                 if (!(s0 > 0)) return lista;
                 lista.push(s0);
-                if (s0 < TESURI_WW && spansViz[i1] > 0) lista.push(spansViz[i1]);
+                if (s0 < prof && spansViz[i1] > 0) lista.push(spansViz[i1]);
                 return lista;
             }
             const _pontaCoberta = {};
@@ -8724,10 +9018,12 @@
                         _pontaCoberta[B.k].ini = true;
                     }
                     // apoio que cada WW pega emprestado da face vizinha
-                    if (String(A.plat) === 'WW')
-                        _apoioWW[A.k] = _apoioWW[A.k].concat(apoioEsquinaWW(B.spans, false));
-                    if (String(B.plat) === 'WW')
-                        _apoioWW[B.k] = _apoioWW[B.k].concat(apoioEsquinaWW(A.spans, true));
+                    if (platFunda(A.plat))
+                        _apoioWW[A.k] = _apoioWW[A.k].concat(
+                            apoioEsquinaWW(B.spans, false, tesuriDaFace(A.plat)));
+                    if (platFunda(B.plat))
+                        _apoioWW[B.k] = _apoioWW[B.k].concat(
+                            apoioEsquinaWW(A.spans, true, tesuriDaFace(B.plat)));
                 });
             }
 
