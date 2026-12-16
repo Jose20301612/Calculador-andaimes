@@ -505,7 +505,7 @@
 
     <div class="container">
         <h1>🏗️ Calculador de Andaimes</h1>
-        <div class="version" style="background:#27ae60; color:white; padding:4px 8px; border-radius:4px; display:inline-block; font-weight:bold;">v5.18 - Honashi começa onde o buraketo acaba (600); 1500 = 900+600</div>
+        <div class="version" style="background:#27ae60; color:white; padding:4px 8px; border-radius:4px; display:inline-block; font-weight:bold;">v5.19 - Nomes dos alcances confirmados (WSW, WWW, WWWS, WWWW, WWWWS)</div>
 
         <div class="step" id="stepIndicator">Passo 1: Upload da Planta</div>
 
@@ -4309,16 +4309,15 @@
         const TESURI_EXT   = 200;
         const FOLGA_MIN    = 170;
         const FOLGA_MAX    = 350;
-        // Nome de obra de cada alcance. Os dois marcados são PROVISÓRIOS — o
-        // usuário ainda não disse como se chamam.
+        // Nome de obra de cada alcance — todos CONFIRMADOS pelo usuário (v5.19).
         const NOME_ALCANCE = {
             400:'S', 600:'W', 800:'WS', 900:'WW',
-            1100:'WSW',          // 900+200 — provisório
+            1100:'WSW',          // 900+200
             1200:'WWS',
-            1400:'WWW',          // 1200+200 — provisório
-            1500:'WWWS',         // v5.18: 900+600 — provisório
-            1800:'WWWW',         // v5.17 — provisório
-            2000:'WWWWS'         // 1800+200 — provisório
+            1400:'WWW',          // 1200+200
+            1500:'WWWS',         // 900+600 — 3 fileiras de pé
+            1800:'WWWW',
+            2000:'WWWWS'         // 1800+200 — o maior que fecha em andaime
         };
         // v5.15: o 400 NÃO leva prolongador — é a única exceção. Medida
         // pequena assim se resolve com buraketo, não com pé interno esticado.
