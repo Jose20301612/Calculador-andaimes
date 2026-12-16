@@ -505,7 +505,7 @@
 
     <div class="container">
         <h1>🏗️ Calculador de Andaimes</h1>
-        <div class="version" style="background:#27ae60; color:white; padding:4px 8px; border-radius:4px; display:inline-block; font-weight:bold;">v5.19 - Nomes dos alcances confirmados (WSW, WWW, WWWS, WWWW, WWWWS)</div>
+        <div class="version" style="background:#27ae60; color:white; padding:4px 8px; border-radius:4px; display:inline-block; font-weight:bold;">v5.20 - Conserta badge ERRO: ordem/cor/penalidade saem do modelo</div>
 
         <div class="step" id="stepIndicator">Passo 1: Upload da Planta</div>
 
@@ -2733,7 +2733,7 @@
             // Penalidade apenas por plataforma PEQUENA (menos espaço para o trabalhador)
             // W e acima: sem penalidade. S: pequena. M: média. Centa: alta.
             // WW/WS sem beiral nunca são gerados (cap1/cap2 limitam)
-            const PPEN={WW:0,WS:0,'W⚠️':0,W:0,S:200,Sb:350,M:600,C:1000,ERRO:9999};
+            const PPEN = mapaPenalidades();        // v5.20
 
             function tentarDist(eNec, _T1, _T2, ps_extras) {
                 _T1=Math.min(cap1,Math.max(T1min,_T1)); _T2=eNec-_T1;
@@ -3490,7 +3490,7 @@
         function ordenarEsquinasSpan(spans, platT1, platT2) {
             if (!spans || spans.length === 0) return spans;
             var s = spans.slice();
-            var platOrder = ['ERRO','C','M','Sb','S','W⚠️','W','WS','WW'];
+            var platOrder = ordemPlataformas();    // v5.20
             var idxT1 = platOrder.indexOf(platT1);
             var idxT2 = platOrder.indexOf(platT2);
             var isW = function(p){ return platOrder.indexOf(p) >= platOrder.indexOf('W'); };
@@ -3620,7 +3620,7 @@
 
             // Enumerar TODOS os combos válidos (mesma abordagem do calcSpan)
             // para encontrar span_total = total - T_inner onde T_inner em [T_min, T_max]
-            var PPEN = {WW:0,WS:0,'W⚠️':0,W:0,S:200,Sb:350,M:600,C:1000,ERRO:9999};
+            var PPEN = mapaPenalidades();          // v5.20
             function qp(ps){return ps.filter(function(p){return p===400;}).length*100
                                   +ps.filter(function(p){return p===200;}).length*300;}
             var em = new Map(); em.set(0,[]);
@@ -4329,6 +4329,60 @@
         const TESURI_COMBOS = [
             { alc:1500, partes:[900, 600], pes:3 }
         ];
+        // ══ v5.20: ordem, cor e penalidade dos nomes — FONTE ÚNICA ══════════
+        // Existiam SEIS listas de nomes escritas à mão espalhadas pelo código.
+        // Nenhuma conhecia os nomes novos, e quem não estava na lista caía em
+        // indexOf() = -1, virava índice 0 e saía desenhado como "ERRO".
+        // Agora todas saem daqui, e nome novo aparece sozinho.
+        function ordemPlataformas() {
+            const out = ['ERRO', 'C', 'M', 'Sb'];
+            Object.keys(NOME_ALCANCE).map(Number).sort(function(a, b){ return a - b; })
+                .forEach(function(alc) {
+                    const n = NOME_ALCANCE[alc];
+                    if (n === 'W' && out.indexOf('W⚠️') < 0) out.push('W⚠️');
+                    if (out.indexOf(n) < 0) out.push(n);
+                });
+            return out;
+        }
+        function topoPlataformas() {
+            const o = ordemPlataformas();
+            return o[o.length - 1];
+        }
+        function corDaPlataforma(nome) {
+            switch (String(nome)) {
+                case 'ERRO': return '#7f8c8d';
+                case 'C':    return '#e74c3c';
+                case 'M':    return '#f39c12';
+                case 'Sb':   return '#2980b9';
+                case 'S':    return '#3498db';
+                case 'W⚠️':  return '#e67e22';
+                case 'W':    return '#27ae60';
+                default:     return '#6c3483';   // honashi
+            }
+        }
+        // Penalidade: o quanto aquela largura é indesejada na hora de escolher.
+        // Do W para cima é 0, como sempre foi.
+        function penalidadePlataforma(nome) {
+            switch (String(nome)) {
+                case 'ERRO': return 9999;
+                case 'C':    return 1000;
+                case 'M':    return 600;
+                case 'Sb':   return 350;
+                case 'S':    return 200;
+                default:     return 0;
+            }
+        }
+        function mapaPenalidades() {
+            const m = {};
+            ordemPlataformas().forEach(function(n){ m[n] = penalidadePlataforma(n); });
+            return m;
+        }
+        function mapaCores() {
+            const m = {};
+            ordemPlataformas().forEach(function(n){ m[n] = corDaPlataforma(n); });
+            return m;
+        }
+
         function alcancesTesuri() {
             const m = {};
             // as bases primeiro, para que uma base nunca seja registrada como
@@ -4603,7 +4657,7 @@
                     // Lógica de plataforma: maximizar espaço do trabalhador
                     // W é o alvo; WW/WS só se beiral força. Centa/M/S quando terreno limita.
                     // Penalidade apenas por plataforma PEQUENA (espaço insuficiente)
-                    const PLAT_PEN = { WW:0, WS:0, 'W⚠️':0, W:0, S:200, Sb:350, M:600, C:1000, ERRO:9999 };
+                    const PLAT_PEN = mapaPenalidades();   // v5.20
                     const ps = extrasMap.get(extra);
                     for (const {T1,T2} of candidates) {
                         const pen1 = PLAT_PEN[getPlatform(T1).plat] ?? 1000;
@@ -7286,7 +7340,7 @@
             }
 
             // ── Plataforma deste lado — usa res.plat ou tFace se disponível ──
-            const platColors = { WW:'#8e44ad', WS:'#8e44ad', 'W⚠️':'#e67e22', W:'#27ae60', S:'#3498db', Sb:'#3498db', M:'#f39c12', C:'#e74c3c', ERRO:'#e74c3c' };
+            const platColors = mapaCores();        // v5.20
             // tFace: plataforma = LINHA do andaime (tDaFace), não a coluna (tA-70).
             // Assim a badge bate com o título "T face: Xmm → plat".
             const tFacePlat = (res.tDaFace != null && res.tDaFace > 0 && typeof getPlatform === 'function')
@@ -7607,9 +7661,8 @@
             }
 
             // ── Badges de plataforma em cada célula ───────────────────────
-            const platCoresMap = {WW:'#6c3483',WS:'#6c3483','W⚠️':'#e67e22',W:'#27ae60',
-                                  S:'#3498db',Sb:'#2980b9',M:'#f39c12',C:'#e74c3c',ERRO:'#7f8c8d'};
-            const platOrder = ['ERRO','C','M','Sb','S','W⚠️','W','WS','WW'];
+            const platCoresMap = mapaCores();      // v5.20
+            const platOrder = ordemPlataformas();  // v5.20
 
             // Teto de plataforma APENAS pela altura do frame (independente de T1/T2)
             // Teto de plataforma por tamanho do span (peça de andaime)
@@ -7620,7 +7673,7 @@
                 // Vão normal não limita o TIPO (que é a largura/profundidade):
                 // devolve o topo da escala, senão uma face WS/WW era truncada
                 // em W e nunca aparecia.
-                if (spanSizeMm >= 600)  return 'WW';
+                if (spanSizeMm >= 600)  return topoPlataformas();   // v5.20
                 if (spanSizeMm >= 400)  return 'S';   // 400mm → máx S
                 return null;  // 200,300 → sem plataforma
             }
@@ -7628,7 +7681,7 @@
             function heightCapSection(altMm) {
                 var a = Math.round(altMm / 50) * 50; // absorve variação de pixel
                 // Seção cheia não limita o tipo (ver heightCap): topo da escala.
-                if (a >= 1200) return 'WW';
+                if (a >= 1200) return topoPlataformas();   // v5.20
                 if (a >= 900)  return 'S';
                 if (a >= 550)  return 'Sb';
                 if (a >= 450)  return 'M';
